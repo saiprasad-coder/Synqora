@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — QuerySphere</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Query<span>Sphere</span></span>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/ask.html">Ask</a>
+    <a href="/how-it-works.html" class="active">How it works</a>
+  </div>
+</nav>
+
+<main>
+  <div class="how-wrapper">
+    <h1>How it works</h1>
+    <p class="sub">Four steps from your question to a result table.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>You type a question</h3>
+          <p>Write any plain-English question about your data — no SQL knowledge required. Click <strong>Ask</strong> to send it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>The schema is read</h3>
+          <p>The backend reads the SQLite database schema (table names, columns, types) and includes it in the prompt sent to the model.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Ollama writes the SQL</h3>
+          <p>A local LLM (<strong>qwen2.5-coder:14b</strong> via Ollama) generates a single SELECT query. Only SELECT statements are allowed — the database is opened read-only.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Results are shown</h3>
+          <p>The query runs against SQLite and results are returned as JSON. The page renders a table and, when the result has one text column and one numeric column, a bar chart.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-section">
+      <h2>Open-source tools used</h2>
+      <div class="tool-list">
+        <span class="tool-pill">Python 3.10+</span>
+        <span class="tool-pill">FastAPI</span>
+        <span class="tool-pill">Uvicorn</span>
+        <span class="tool-pill">SQLite</span>
+        <span class="tool-pill">Ollama</span>
+        <span class="tool-pill">qwen2.5-coder:14b</span>
+        <span class="tool-pill">Chart.js</span>
+        <span class="tool-pill">HTML / CSS / JS</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 QuerySphere &mdash; Built with FastAPI, Ollama &amp; plain HTML
+</footer>
+
+</body>
+</html>
+

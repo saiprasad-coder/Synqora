@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask — QuerySphere</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Query<span>Sphere</span></span>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/ask.html" class="active">Ask</a>
+    <a href="/how-it-works.html">How it works</a>
+  </div>
+</nav>
+
+<main>
+  <div class="ask-wrapper">
+    <h1>Ask a question</h1>
+    <p class="sub">Type a plain-English question about your production data.</p>
+
+    <div class="input-row">
+      <input id="question" type="text" placeholder="e.g. What was the total pulp production in Q2?" />
+      <button class="btn btn-primary" onclick="ask()">Ask</button>
+    </div>
+
+    <div class="examples">
+      <button class="example-btn" onclick="fill(this)">What was the total pulp production in Q2 for the Southern region?</button>
+      <button class="example-btn" onclick="fill(this)">Which region produced the most paper in Q3?</button>
+      <button class="example-btn" onclick="fill(this)">Show total tons by product for the Northern region.</button>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+
+    <div class="spinner" id="spinner">
+      <div class="spinner-ring"></div>
+      <span>Asking the model…</span>
+    </div>
+
+    <div id="results" style="display:none">
+      <div class="result-section">
+        <h3>Generated SQL</h3>
+        <pre class="sql-block" id="sqlBlock"></pre>
+      </div>
+
+      <div class="result-section" id="tableSection">
+        <h3>Results</h3>
+        <div class="table-wrap">
+          <table id="resultTable"></table>
+        </div>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap" style="display:none">
+        <canvas id="myChart"></canvas>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 QuerySphere &mdash; Built with FastAPI, Ollama &amp; plain HTML
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
+
