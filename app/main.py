@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ai_engine.sql_generator import generate_sql
 from ai_engine.sql_validator import validate_sql
@@ -12,7 +12,7 @@ app = FastAPI(
 
 
 class QuestionRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1)
 
 
 @app.get("/")
@@ -23,20 +23,49 @@ def home():
 @app.post("/ask")
 def ask_question(request: QuestionRequest):
 
-    try:
-        # Step 1: Generate SQL
-        sql = generate_sql(request.question)
+    question = request.question.strip()
 
-        # Step 2: Validate SQL
+    if not question:
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    try:
+        # Generate SQL
+        sql = generate_sql(question)
+
+        if not sql:
+            raise HTTPException(
+                status_code=500,
+                detail="SQL generation returned an empty result."
+            )
+
+        # Validate SQL
         is_valid, message = validate_sql(sql)
 
-        # Step 3: Return response
+        if not is_valid:
+            return {
+                "question": question,
+                "generated_sql": sql,
+                "is_valid": False,
+                "status": "rejected",
+                "validation_message": message
+            }
+
         return {
-            "question": request.question,
+            "question": question,
             "generated_sql": sql,
-            "is_valid": is_valid,
+            "is_valid": True,
+            "status": "validated",
             "validation_message": message
         }
 
+    except HTTPException:
+        raise
+
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(
+            status_code=500,
+            detail=f"SQL generation failed: {str(e)}"
+        )
