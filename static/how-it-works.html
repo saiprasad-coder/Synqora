@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works — SYNQORA</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<nav>
+    <span class="nav-brand">SYNQORA</span>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#features">Features</a>
+        <a href="/how-it-works.html" class="active">How It Works</a>
+        <a href="/ask.html">Ask</a>
+        <a href="/docs">API Docs</a>
+    </div>
+</nav>
+
+<main>
+    <div class="how-wrapper">
+
+        <h1>How SYNQORA Works</h1>
+
+        <p class="sub">
+            Four steps from your natural-language question
+            to validated SQL results.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-num">1</div>
+
+                <div class="step-body">
+                    <h3>Ask Your Question</h3>
+
+                    <p>
+                        Enter a plain-English question about pulp,
+                        paper, board, or tissue production.
+                        No SQL knowledge is required.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-num">2</div>
+
+                <div class="step-body">
+                    <h3>AI Generates SQL</h3>
+
+                    <p>
+                        SYNQORA uses the Ollama local language model
+                        qwen2.5-coder:7b to convert your question
+                        into a PostgreSQL query using the
+                        Synqora database schema.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-num">3</div>
+
+                <div class="step-body">
+                    <h3>SQL Validation</h3>
+
+                    <p>
+                        The generated SQL query is checked using
+                        SQLGlot. Only SELECT queries on authorized
+                        tables are accepted. Queries are also
+                        restricted to a maximum of 1,000 rows.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-num">4</div>
+
+                <div class="step-body">
+                    <h3>Execute and Visualize Results</h3>
+
+                    <p>
+                        FastAPI and SQLAlchemy execute validated
+                        queries on PostgreSQL. Results are displayed
+                        as tables and interactive Chart.js
+                        visualizations.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="tools-section">
+
+            <h2>Technologies Used</h2>
+
+            <div class="tool-list">
+                <span class="tool-pill">Python 3.14</span>
+                <span class="tool-pill">FastAPI</span>
+                <span class="tool-pill">Uvicorn</span>
+                <span class="tool-pill">PostgreSQL</span>
+                <span class="tool-pill">SQLAlchemy</span>
+                <span class="tool-pill">SQLGlot</span>
+                <span class="tool-pill">Ollama</span>
+                <span class="tool-pill">qwen2.5-coder:7b</span>
+                <span class="tool-pill">Chart.js</span>
+                <span class="tool-pill">HTML / CSS / JavaScript</span>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+
+<footer>
+    &copy; 2026 SYNQORA — Natural Language to SQL Analytics Assistant
+    <br>
+    Built with FastAPI, PostgreSQL, Ollama and SQLGlot.
+</footer>
+
+</body>
+</html>

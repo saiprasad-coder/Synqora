@@ -1,6 +1,7 @@
-# Add project dependencies here
-
 fastapi
 uvicorn
 ollama
 sqlglot
+sqlalchemy
+psycopg
+python-dotenv

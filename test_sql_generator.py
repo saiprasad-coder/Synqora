@@ -1,19 +1,23 @@
+
 from ai_engine.sql_generator import generate_sql
 
 questions = [
-    "What is the total revenue?",
-    "Show the top 5 customers by revenue.",
-    "Which products have generated the highest revenue?",
-    "How many orders are there?"
+    "Which region produced the most paper?",
+    "What is the total production in tons?",
+    "Show production by product type.",
+    "Show the top 5 plants by production.",
+    "Compare production across all regions.",
+    "Show monthly production trends."
 ]
 
 for question in questions:
-
     print("\nQuestion:", question)
 
-    sql = generate_sql(question)
+    try:
+        sql = generate_sql(question)
+        print("Generated SQL:")
+        print(sql)
+    except Exception as error:
+        print("Error:", error)
 
-    print("Generated SQL:")
-    print(sql)
-
-    print("-" * 50)
+    print("-" * 60)

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ask plain-English questions about SYNQORA pulp and paper manufacturing data using FastAPI, PostgreSQL, Ollama (qwen2.5-coder:7b), and Chart.js." />
+  <title>Ask | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="/" class="nav-brand" aria-label="SYNQORA Home">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0F172A" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#features">Features</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/ask.html" class="active">Ask</a>
+      <a href="/docs" class="nav-cta">API Docs</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero page-hero-compact">
+    <div class="container">
+      <span class="eyebrow">SYNQORA WORKSPACE</span>
+      <h1>Ask your production data</h1>
+      <p class="sub">
+        Enter a plain-English question. SYNQORA generates PostgreSQL SQL with
+        <code>qwen2.5-coder:7b</code>, validates it with SQLGlot, and runs it live against
+        <code>synqora_db</code>.
+      </p>
+      <div class="schema-chips" aria-label="Available database tables">
+        <span class="schema-chip"><strong>Tables:</strong> regions · plants · production</span>
+        <span class="schema-chip"><strong>Products:</strong> Pulp · Paper · Board · Tissue</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask-section">
+    <div class="ask-wrapper">
+      <div class="ask-card">
+        <label for="question" class="input-label">Business question</label>
+        <div class="input-row">
+          <input
+            id="question"
+            type="text"
+            placeholder="e.g. Which region produced the most paper?"
+            autocomplete="off"
+          />
+          <button id="askBtn" class="btn btn-primary" type="button">Ask SYNQORA →</button>
+        </div>
+
+        <div class="examples-block">
+          <span class="examples-label">Try an example:</span>
+          <div class="examples">
+            <button type="button" class="example-btn" data-question="Which region produced the most paper?">Which region produced the most paper?</button>
+            <button type="button" class="example-btn" data-question="Show total production in tons by product type.">Show total production in tons by product type.</button>
+            <button type="button" class="example-btn" data-question="Compare production across all regions.">Compare production across all regions.</button>
+            <button type="button" class="example-btn" data-question="Show the top 5 plants by production.">Show the top 5 plants by production.</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox" role="alert"></div>
+
+      <div class="spinner" id="spinner" aria-live="polite">
+        <div class="spinner-ring" aria-hidden="true"></div>
+        <span>Generating SQL with <strong>qwen2.5-coder:7b</strong> and querying PostgreSQL…</span>
+      </div>
+
+      <div id="results" class="results-container" hidden>
+        <div class="result-meta-bar">
+          <span class="status-badge status-success">✓ Validated &amp; Executed</span>
+          <span id="rowCountBadge" class="row-count-badge">0 rows</span>
+        </div>
+
+        <div class="result-card">
+          <div class="result-card-header">
+            <h3>Generated PostgreSQL Query</h3>
+            <button id="copySqlBtn" type="button" class="btn-copy">Copy SQL</button>
+          </div>
+          <pre class="sql-block" id="sqlBlock"></pre>
+        </div>
+
+        <div class="result-card" id="tableSection">
+          <div class="result-card-header">
+            <h3>Query Results</h3>
+          </div>
+          <div class="table-wrap">
+            <table id="resultTable"></table>
+          </div>
+          <p id="emptyMessage" class="empty-message" hidden>
+            Query executed successfully, but returned 0 rows.
+          </p>
+        </div>
+
+        <div class="result-card chart-wrap" id="chartWrap" hidden>
+          <div class="result-card-header">
+            <h3>Visualization</h3>
+            <span class="chart-subtitle">Generated with Chart.js</span>
+          </div>
+          <div class="chart-canvas-box">
+            <canvas id="myChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="nav-brand nav-brand-light">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E293B" />
+          <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+        </svg>
+        <span>SYNQORA</span>
+      </a>
+      <p>Natural Language to SQL Analytics Assistant</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/ask.html">Ask</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/docs">API Docs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 SYNQORA &middot; Built with FastAPI, PostgreSQL, Ollama &amp; Chart.js
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>

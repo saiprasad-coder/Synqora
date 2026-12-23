@@ -1,136 +1,62 @@
-# QuerySphere
+# SYNQORA
 
-An AI-powered Natural Language to SQL Analytics Assist## M3 – AI SQL Generation and Validation
+An AI-powered Natural Language to SQL Analytics Assistant for pulp and paper manufacturing analytics.
 
+## Technology Stack
 
+- **Python**
+- **FastAPI** — Web server and `/ask` orchestration API
+- **PostgreSQL** — Live analytics database (`regions`, `plants`, `production`)
+- **SQLAlchemy** & **psycopg** — Database connection and query execution
+- **Ollama** — Local LLM runtime
+- **qwen2.5-coder:7b** — Natural language to PostgreSQL SQL generation
+- **SQLGlot** — AST-based SQL validation and sanitization
+- **Chart.js** — Interactive query visualizations
+- **HTML5 / CSS3 / JavaScript** — Frontend web interface
 
-\### Technology Stack
-
-\- Python
-
-\- Ollama
-
-\- Qwen2.5-Coder 7B
-
-\- FastAPI
-
-\- SQLGlot
-
-
-
-\### Features
-
-\- Natural Language to SQL generation.
-
-\- Database schema-aware prompting.
-
-\- SQL validation using SQLGlot.
-
-\- FastAPI `/ask` endpoint.
-
-\- Swagger API testing.
-
-
-
-\### Setup
-
-
+## Setup
 
 Install dependencies:
 
-
-
 ```bash
-
 py -m pip install -r requirements.txt
-
 ```
 
-
-
-Make sure Ollama is installed and Qwen2.5-Coder 7B is downloaded:
-
-
+Make sure PostgreSQL is running with your `.env` configured (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`), and that Ollama has `qwen2.5-coder:7b` installed:
 
 ```bash
-
 ollama pull qwen2.5-coder:7b
-
 ```
 
-
-
-Start the backend:
-
-
+Start the application:
 
 ```bash
-
 py -m uvicorn app.main:app --reload
-
 ```
 
+Open in your browser:
 
+- Home: `http://127.0.0.1:8000/`
+- Ask Workspace: `http://127.0.0.1:8000/ask.html`
+- How It Works: `http://127.0.0.1:8000/how-it-works.html`
+- Swagger API Docs: `http://127.0.0.1:8000/docs`
 
-Open Swagger:
+## API Endpoint
 
-
-
-```text
-
-http://127.0.0.1:8000/docs
-
-```
-
-
-
-\### API Endpoint
-
-
-
-\*\*POST /ask\*\*
-
-
+### `POST /ask`
 
 Request:
 
-
-
 ```json
-
 {
-
-&#x20; "question": "Show top 5 customers by revenue"
-
+  "question": "Which region produced the most paper?"
 }
-
 ```
-
-
 
 Response includes:
 
-\- Generated SQL
-
-\- SQL validation status
-
-\- Validation message
-
-
-
-\### Current Development Status
-
-
-
-\- SQL generation: Completed
-
-\- SQL validation: Completed
-
-\- FastAPI integration: Completed
-
-\- PostgreSQL execution: Pending
-
-\- Semantic layer integration: Pending
-
-\- Frontend integration: Pendingant with a Semantic Layer.
-
+- `generated_sql`
+- `is_valid`
+- `status` (`success` or `rejected`)
+- `validation_message`
+- `row_count`, `columns`, and `data` (on successful execution)

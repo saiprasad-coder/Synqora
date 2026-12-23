@@ -1,63 +1,68 @@
+
 import ollama
 
 MODEL_NAME = "qwen2.5-coder:7b"
 
 DATABASE_SCHEMA = """
 Database: PostgreSQL
+Project: Synqora - Pulp and Paper Manufacturing Analytics
 
-Table: customers
-- customer_id (INTEGER, PRIMARY KEY)
-- customer_name (VARCHAR)
-- email (VARCHAR)
-- city (VARCHAR)
+Table: regions
+- region_id (INTEGER, PRIMARY KEY)
+- region_name (VARCHAR)
 
-Table: products
-- product_id (INTEGER, PRIMARY KEY)
-- product_name (VARCHAR)
-- category (VARCHAR)
-- price (DECIMAL)
+Table: plants
+- plant_id (INTEGER, PRIMARY KEY)
+- plant_name (VARCHAR)
+- region_id (INTEGER, FOREIGN KEY)
+- location (VARCHAR)
 
-Table: orders
-- order_id (INTEGER, PRIMARY KEY)
-- customer_id (INTEGER, FOREIGN KEY)
-- order_date (DATE)
-- status (VARCHAR)
-
-Table: order_items
-- order_item_id (INTEGER, PRIMARY KEY)
-- order_id (INTEGER, FOREIGN KEY)
-- product_id (INTEGER, FOREIGN KEY)
-- quantity (INTEGER)
-- unit_price (DECIMAL)
+Table: production
+- production_id (INTEGER, PRIMARY KEY)
+- plant_id (INTEGER, FOREIGN KEY)
+- product_type (VARCHAR)
+- quantity_tons (DECIMAL)
+- produced_at (DATE)
 
 Relationships:
-- customers.customer_id = orders.customer_id
-- orders.order_id = order_items.order_id
-- products.product_id = order_items.product_id
+- regions.region_id = plants.region_id
+- plants.plant_id = production.plant_id
 
-Revenue calculation:
-SUM(order_items.quantity * order_items.unit_price)
+Business rules:
+- Total production = SUM(production.quantity_tons)
+- Regional production must be calculated by joining
+  production -> plants -> regions.
+- Product categories are Pulp, Paper, Board, and Tissue.
 """
-
 
 def generate_sql(question: str, schema: str = DATABASE_SCHEMA) -> str:
 
     prompt = f"""
-You are an expert PostgreSQL SQL developer.
+You are an expert PostgreSQL SQL developer for Synqora,
+a pulp and paper manufacturing analytics system.
 
-Use ONLY the following database schema:
-
+DATABASE SCHEMA:
 {schema}
 
-User question:
+USER QUESTION:
 {question}
 
-Rules:
-1. Generate PostgreSQL SELECT queries only.
-2. Use only the provided tables and columns.
-3. Use correct JOIN conditions.
-4. Calculate revenue using quantity * unit_price.
-5. Return only SQL without Markdown or explanations.
+STRICT RULES:
+1. Generate only PostgreSQL SELECT queries.
+2. Use ONLY the tables and columns in the schema.
+3. Never use customers, products, orders, or order_items.
+4. Use correct JOIN conditions from the schema.
+5. Use quantity_tons for production calculations.
+6. Use region_name for regional analysis.
+7. Do not invent tables or columns.
+8. Return only SQL. No Markdown or explanations.
+9. Always use unique table aliases.
+10. Use r for regions, pl for plants, and prod for production.
+11. Never reuse an alias for multiple tables.
+12. Join production and plants using:
+    prod.plant_id = pl.plant_id
+13. For monthly trends, group by year and month.
+14. Do not add regional grouping unless the user asks for it.
 
 SQL:
 """
@@ -66,7 +71,8 @@ SQL:
         model=MODEL_NAME,
         messages=[
             {"role": "user", "content": prompt}
-        ]
+        ],
+        options={"temperature": 0}
     )
 
     sql = response["message"]["content"].strip()
