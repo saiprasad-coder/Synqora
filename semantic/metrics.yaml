@@ -1,0 +1,18 @@
+﻿metrics:
+  total_production_tons:
+    label: "Total Production"
+    description: "Total quantity of production in tons"
+    table: production
+    expression: "SUM(quantity_tons)"
+
+  average_production_tons:
+    label: "Average Production"
+    description: "Average production quantity in tons"
+    table: production
+    expression: "AVG(quantity_tons)"
+
+  production_records:
+    label: "Production Records"
+    description: "Number of production records"
+    table: production
+    expression: "COUNT(production_id)"

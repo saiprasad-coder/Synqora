@@ -1,0 +1,29 @@
+﻿dimensions:
+  region:
+    label: "Region"
+    table: regions
+    column: region_name
+    join_path:
+      - "production.plant_id = plants.plant_id"
+      - "plants.region_id = regions.region_id"
+
+  plant:
+    label: "Plant"
+    table: plants
+    column: plant_name
+    join_path:
+      - "production.plant_id = plants.plant_id"
+
+  product_type:
+    label: "Product Type"
+    table: production
+    column: product_type
+
+  production_date:
+    label: "Production Date"
+    table: production
+    column: produced_at
+    supported_granularities:
+      - day
+      - month
+      - year

@@ -1,1 +1,59 @@
+﻿from semantic.semantic_loader import load_semantic_config
+from semantic.semantic_validator import validate_semantic_config
 
+
+def test_semantic_config_loads():
+    config = load_semantic_config()
+
+    assert "metrics" in config
+    assert "dimensions" in config
+    assert "schema" in config
+
+
+def test_semantic_config_validation_passes():
+    config = load_semantic_config()
+
+    is_valid, messages = validate_semantic_config(config)
+
+    assert is_valid is True
+    assert "Semantic configuration validation successful." in messages
+
+
+def test_semantic_config_contains_expected_items():
+    config = load_semantic_config()
+
+    assert len(config["metrics"]) == 3
+    assert len(config["dimensions"]) == 4
+
+    tables = config["schema"]["tables"]
+    assert set(tables.keys()) == {"regions", "plants", "production"}
+
+
+def test_invalid_metric_table_is_rejected():
+    config = load_semantic_config()
+
+    config["metrics"]["invalid_metric"] = {
+        "label": "Invalid Metric",
+        "table": "unknown_table",
+        "expression": "SUM(quantity_tons)"
+    }
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unknown_table" in error for error in errors)
+
+
+def test_invalid_dimension_column_is_rejected():
+    config = load_semantic_config()
+
+    config["dimensions"]["invalid_dimension"] = {
+        "label": "Invalid Dimension",
+        "table": "production",
+        "column": "unknown_column"
+    }
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unknown_column" in error for error in errors)
