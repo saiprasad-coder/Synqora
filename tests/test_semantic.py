@@ -57,3 +57,34 @@ def test_invalid_dimension_column_is_rejected():
 
     assert is_valid is False
     assert any("unknown_column" in error for error in errors)
+
+def test_invalid_primary_key_is_rejected():
+    config = load_semantic_config()
+    config["schema"]["tables"]["plants"]["primary_key"] = "wrong_id"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("primary key" in error.lower() for error in errors)
+
+
+def test_invalid_foreign_key_is_rejected():
+    config = load_semantic_config()
+    config["schema"]["tables"]["plants"]["foreign_keys"][0]["references"] = "unknown.id"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unknown table" in error.lower() for error in errors)
+
+
+def test_invalid_join_path_is_rejected():
+    config = load_semantic_config()
+    config["dimensions"]["region"]["join_path"] = [
+        "production.wrong_id = plants.plant_id"
+    ]
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unknown join column" in error.lower() for error in errors)
