@@ -88,3 +88,35 @@ def test_invalid_join_path_is_rejected():
 
     assert is_valid is False
     assert any("unknown join column" in error.lower() for error in errors)
+
+def test_invalid_foreign_keys_structure_is_rejected():
+    config = load_semantic_config()
+
+    config["schema"]["tables"]["plants"]["foreign_keys"] = "invalid"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert len(errors) > 0
+
+
+def test_invalid_foreign_key_entry_is_rejected():
+    config = load_semantic_config()
+
+    config["schema"]["tables"]["plants"]["foreign_keys"] = ["invalid"]
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert len(errors) > 0
+
+
+def test_invalid_schema_relationships_structure_is_rejected():
+    config = load_semantic_config()
+
+    config["schema"]["relationships"] = None
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert len(errors) > 0
