@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="auth-page">
+  <aside class="auth-aside">
+    <a href="/" class="nav-brand nav-brand-light">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1E293B" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
+
+    <div class="auth-aside-body">
+      <span class="eyebrow eyebrow-light">MULTI-ORGANIZATION READY</span>
+      <h1>Create your organization workspace.</h1>
+      <p>
+        Each registered business gets its own isolated workspace for query
+        history, saved database connections, and uploaded dataset validations.
+      </p>
+
+      <ul class="auth-feature-list">
+        <li>
+          <span class="auth-check">✓</span>
+          <span>Passwords hashed securely using Argon2id</span>
+        </li>
+        <li>
+          <span class="auth-check">✓</span>
+          <span>HttpOnly session cookies stored as SHA-256 hashes in PostgreSQL</span>
+        </li>
+        <li>
+          <span class="auth-check">✓</span>
+          <span>Immediate access to live analytics, database setup, and Ask SYNQORA</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth-aside-footer">
+      <a href="/home.html">← Back to SYNQORA Home</a>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-card-mobile-brand">
+        <a href="/home.html" class="nav-brand">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0F172A" />
+            <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+          </svg>
+          <span>SYNQORA</span>
+        </a>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <a href="/login.html" class="auth-tab">Sign In</a>
+        <a href="/register.html" class="auth-tab active" aria-current="page">Create Account</a>
+      </div>
+
+      <h2>Create your account</h2>
+      <p class="auth-sub">Set up your profile and business workspace in seconds.</p>
+
+      <div id="registerAlert" class="alert hidden" role="alert"></div>
+
+      <form id="registerForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="full_name"
+            class="form-control"
+            placeholder="e.g. Priya Sharma"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="orgName">Business / Organization Name</label>
+          <input
+            type="text"
+            id="orgName"
+            name="organization_name"
+            class="form-control"
+            placeholder="e.g. Apex Paper Mills"
+            autocomplete="organization"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="you@company.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Min. 8 chars, letter & number"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">Show</button>
+          </div>
+          <span class="form-hint">Minimum 8 characters, including at least one letter and one number.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirm_password"
+              class="form-control"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="registerBtn" class="btn btn-primary btn-block btn-lg">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="/login.html" class="auth-link">Sign in</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const alertBox = document.getElementById("registerAlert");
+    const btn = document.getElementById("registerBtn");
+
+    const full_name = document.getElementById("fullName").value.trim();
+    const organization_name = document.getElementById("orgName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm_password = document.getElementById("confirmPassword").value;
+
+    const showAlert = (type, msg) => {
+      alertBox.className = `alert alert-${type}`;
+      alertBox.textContent = msg;
+    };
+
+    if (!full_name || !organization_name || !email || !password || !confirm_password) {
+      showAlert("error", "Please fill in all required fields.");
+      return;
+    }
+    if (password !== confirm_password) {
+      showAlert("error", "Passwords do not match.");
+      return;
+    }
+
+    alertBox.className = "alert hidden";
+    btn.disabled = true;
+    btn.textContent = "Creating account…";
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          full_name,
+          organization_name,
+          email,
+          password,
+          confirm_password,
+        }),
+      });
+
+      if (!ok) {
+        showAlert("error", data.detail || "Unable to create account.");
+        return;
+      }
+
+      showAlert("success", "Account created! Redirecting to your dashboard…");
+      window.location.href = "/dashboard.html";
+    } catch {
+      showAlert("error", "Unable to reach the server. Please verify SYNQORA is running.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+    }
+  });
+</script>
+</body>
+</html>

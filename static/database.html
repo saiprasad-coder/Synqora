@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Connectivity | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="appSidebar" aria-label="Workspace navigation">
+    <div class="sidebar-brand">
+      <a href="/dashboard.html" class="nav-brand nav-brand-light">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E293B" />
+          <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+        </svg>
+        <span>SYNQORA</span>
+      </a>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard.html" class="sidebar-link" data-sidebar="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="/database.html" class="sidebar-link active" data-sidebar="database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        <span>Database Connectivity</span>
+      </a>
+      <a href="/upload.html" class="sidebar-link" data-sidebar="upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Data Upload</span>
+      </a>
+      <a href="/ask.html" class="sidebar-link" data-sidebar="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Ask SYNQORA</span>
+      </a>
+      <a href="/history.html" class="sidebar-link" data-sidebar="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Query History</span>
+      </a>
+      <a href="/reports.html" class="sidebar-link" data-sidebar="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Analytics / Reports</span>
+      </a>
+      <a href="/settings.html" class="sidebar-link" data-sidebar="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-logout" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-greeting">
+          <div class="topbar-title">Database Connectivity</div>
+          <div class="topbar-sub">Configure &amp; verify organization database connections</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="org-pill" data-org-name>Organization</span>
+        <div class="popover-anchor">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu">
+            <span class="avatar" data-user-initials>U</span>
+            <span class="profile-name" data-user-name>User</span>
+          </button>
+          <div class="popover-menu" id="profileMenu">
+            <div class="popover-header">
+              <strong data-user-name>User</strong>
+              <span data-user-email>email</span>
+            </div>
+            <a href="/settings.html" class="popover-item">Settings &amp; Security</a>
+            <button type="button" class="popover-item danger" data-logout>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1>Database Connectivity</h1>
+          <p>Test real database connectivity and save encrypted credentials securely for your organization.</p>
+        </div>
+        <span class="status-pill status-neutral" id="connStatusPill">Not Connected</span>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Connection Setup Form -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Configure Database Connection</h2>
+            <span>Encrypted server-side</span>
+          </div>
+
+          <div id="connAlert" class="alert hidden" role="alert"></div>
+
+          <form id="connForm" class="form-grid" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dbType">Database Type</label>
+                <select id="dbType" class="form-control">
+                  <option value="postgresql" selected>PostgreSQL</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="connName">Connection Name</label>
+                <input type="text" id="connName" class="form-control" placeholder="e.g. Production Warehouse" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dbHost">Host</label>
+                <input type="text" id="dbHost" class="form-control" placeholder="localhost" required />
+              </div>
+              <div class="form-group">
+                <label for="dbPort">Port</label>
+                <input type="number" id="dbPort" class="form-control" value="5432" min="1" max="65535" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="dbName">Database Name</label>
+              <input type="text" id="dbName" class="form-control" placeholder="synqora_db" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dbUser">Username</label>
+                <input type="text" id="dbUser" class="form-control" placeholder="postgres" autocomplete="off" required />
+              </div>
+              <div class="form-group">
+                <label for="dbPassword">Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="dbPassword" class="form-control" placeholder="Enter password" autocomplete="new-password" required />
+                  <button type="button" class="toggle-password" data-target="dbPassword" aria-label="Show password">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="testConnBtn" class="btn btn-outline">Test Connection</button>
+              <button type="submit" id="saveConnBtn" class="btn btn-primary">Save Connection</button>
+            </div>
+          </form>
+
+          <p class="form-hint" style="margin-top:1rem;">
+            Passwords are encrypted on the backend using Fernet (AES-128-CBC + HMAC-SHA256) and are never returned by the API or stored in browser storage.
+          </p>
+        </section>
+
+        <!-- Saved & Active Connections -->
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Active System Database</h3>
+              <span class="status-pill status-neutral" id="sysStatusPill">Configured</span>
+            </div>
+            <div id="activeSystemInfo" class="conn-meta">Loading server configuration…</div>
+            <p class="form-hint">
+              The Ask SYNQORA assistant and dashboard currently query this PostgreSQL instance configured via <code>.env</code>.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3>Saved Organization Connections</h3>
+              <span id="savedCount">0 saved</span>
+            </div>
+            <div id="savedConnList" class="conn-list">
+              <div class="empty-state">Loading saved connections…</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  function setStatusPill(label, cls) {
+    const pill = document.getElementById("connStatusPill");
+    pill.textContent = label;
+    pill.className = `status-pill ${cls}`;
+  }
+
+  function showConnAlert(type, msg) {
+    const box = document.getElementById("connAlert");
+    box.className = `alert alert-${type}`;
+    box.textContent = msg;
+  }
+
+  function readForm() {
+    return {
+      name: document.getElementById("connName").value.trim(),
+      db_type: document.getElementById("dbType").value,
+      host: document.getElementById("dbHost").value.trim(),
+      port: Number(document.getElementById("dbPort").value) || 5432,
+      database_name: document.getElementById("dbName").value.trim(),
+      username: document.getElementById("dbUser").value.trim(),
+      password: document.getElementById("dbPassword").value,
+    };
+  }
+
+  async function loadConnections() {
+    const { ok, data } = await SYNQORA.apiFetch("/api/db-connections");
+    if (!ok) return;
+
+    const sys = data.active_system || {};
+    document.getElementById("activeSystemInfo").textContent =
+      `${sys.db_type || "PostgreSQL"} · ${sys.host || "localhost"}:${sys.port || 5432}/${sys.database_name || ""}`;
+
+    const list = document.getElementById("savedConnList");
+    const conns = data.connections || [];
+    document.getElementById("savedCount").textContent = `${conns.length} saved`;
+
+    if (!conns.length) {
+      list.innerHTML = `<div class="empty-state"><strong>No saved connections yet</strong>Use the form to test and securely save a PostgreSQL connection.</div>`;
+      return;
+    }
+
+    list.innerHTML = conns
+      .map((c) => {
+        const cls = c.status === "Connected Successfully"
+          ? "status-success"
+          : c.status === "Connection Failed"
+            ? "status-error"
+            : "status-neutral";
+        return `
+          <div class="conn-item">
+            <div class="conn-item-top">
+              <h4>${SYNQORA.escHtml(c.name)}</h4>
+              <span class="status-pill ${cls}">${SYNQORA.escHtml(c.status)}</span>
+            </div>
+            <div class="conn-meta">${SYNQORA.escHtml(c.host)}:${c.port}/${SYNQORA.escHtml(c.database_name)} · user: ${SYNQORA.escHtml(c.username)}</div>
+            <div class="form-hint">${SYNQORA.escHtml(c.last_test_message || "Not tested yet.")}</div>
+            <div class="conn-actions">
+              <button type="button" class="btn btn-outline-muted btn-sm" data-test-saved="${c.id}">Test</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-del-saved="${c.id}">Remove</button>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-test-saved]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const cid = Number(btn.dataset.testSaved);
+        btn.disabled = true;
+        btn.textContent = "Testing…";
+        setStatusPill("Testing Connection", "status-testing");
+        try {
+          const res = await SYNQORA.apiFetch("/api/db-connections/test", {
+            method: "POST",
+            body: JSON.stringify({ connection_id: cid, db_type: "postgresql" }),
+          });
+          if (res.data.connected) {
+            setStatusPill("Connected Successfully", "status-success");
+            showConnAlert("success", res.data.message);
+          } else {
+            setStatusPill("Connection Failed", "status-error");
+            showConnAlert("error", res.data.message || res.data.detail || "Connection failed.");
+          }
+          await loadConnections();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Test";
+        }
+      });
+    });
+
+    list.querySelectorAll("[data-del-saved]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const cid = Number(btn.dataset.delSaved);
+        btn.disabled = true;
+        const res = await SYNQORA.apiFetch(`/api/db-connections/${cid}`, { method: "DELETE" });
+        if (res.ok) {
+          showConnAlert("success", "Saved connection removed.");
+          await loadConnections();
+        } else {
+          showConnAlert("error", res.data.detail || "Could not remove connection.");
+        }
+      });
+    });
+  }
+
+  document.getElementById("testConnBtn").addEventListener("click", async () => {
+    const payload = readForm();
+    if (!payload.host || !payload.database_name || !payload.username || !payload.password) {
+      showConnAlert("error", "Please enter host, database name, username, and password to test.");
+      return;
+    }
+
+    const btn = document.getElementById("testConnBtn");
+    btn.disabled = true;
+    setStatusPill("Testing Connection", "status-testing");
+    document.getElementById("connAlert").className = "alert hidden";
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/db-connections/test", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+
+      if (ok && data.connected) {
+        setStatusPill("Connected Successfully", "status-success");
+        showConnAlert("success", data.message);
+      } else {
+        setStatusPill("Connection Failed", "status-error");
+        showConnAlert("error", data.message || data.detail || "Connection failed.");
+      }
+    } catch {
+      setStatusPill("Connection Failed", "status-error");
+      showConnAlert("error", "Unable to reach the backend connectivity API.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("connForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = readForm();
+    if (!payload.name || !payload.host || !payload.database_name || !payload.username || !payload.password) {
+      showConnAlert("error", "Please fill in all fields including connection name and password.");
+      return;
+    }
+
+    const btn = document.getElementById("saveConnBtn");
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+    setStatusPill("Testing Connection", "status-testing");
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/db-connections", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+
+      if (!ok) {
+        setStatusPill("Connection Failed", "status-error");
+        showConnAlert("error", data.detail || "Could not save connection.");
+        return;
+      }
+
+      if (data.connected) {
+        setStatusPill("Connected Successfully", "status-success");
+        showConnAlert("success", data.message);
+      } else {
+        setStatusPill("Connection Failed", "status-error");
+        showConnAlert("warning", `${data.message} Details: ${data.test_message}`);
+      }
+
+      // Clear password field immediately after saving
+      document.getElementById("dbPassword").value = "";
+      await loadConnections();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Save Connection";
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const user = await SYNQORA.initAuthShell("database");
+    if (user) await loadConnections();
+  });
+</script>
+</body>
+</html>

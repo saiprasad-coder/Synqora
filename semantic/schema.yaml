@@ -1,0 +1,46 @@
+﻿schema:
+  tables:
+    regions:
+      description: "Stores production region details"
+      primary_key: region_id
+      columns:
+        - region_id
+        - region_name
+
+    plants:
+      description: "Stores manufacturing plant details"
+      primary_key: plant_id
+      columns:
+        - plant_id
+        - plant_name
+        - region_id
+        - location
+      foreign_keys:
+        - column: region_id
+          references: regions.region_id
+
+    production:
+      description: "Stores production records"
+      primary_key: production_id
+      columns:
+        - production_id
+        - plant_id
+        - product_type
+        - quantity_tons
+        - produced_at
+      foreign_keys:
+        - column: plant_id
+          references: plants.plant_id
+
+  relationships:
+    - "production.plant_id = plants.plant_id"
+    - "plants.region_id = regions.region_id"
+
+  business_rules:
+    - "Total production means SUM(production.quantity_tons)."
+    - "When the user asks about paper production, filter product_type = 'Paper'."
+    - "When the user asks about pulp production, filter product_type = 'Pulp'."
+    - "When the user asks about board production, filter product_type = 'Board'."
+    - "When the user asks about tissue production, filter product_type = 'Tissue'."
+    - "Regional production must join production to plants and plants to regions."
+    - "Do not apply a product filter when the user asks for total production across all products."

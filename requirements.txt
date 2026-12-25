@@ -1,2 +1,13 @@
-# Add project dependencies here
-
+fastapi
+uvicorn
+ollama
+sqlglot
+sqlalchemy
+psycopg
+python-dotenv
+PyYAML
+argon2-cffi
+cryptography
+python-multipart
+pandas
+openpyxl

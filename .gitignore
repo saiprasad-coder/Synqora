@@ -15,8 +15,9 @@ venv/
 env/
 ENV/
 
-# Environment variables
+# Environment variables & local encryption key
 .env
+.synqora_secret_key
 
 # IDE
 .vscode/

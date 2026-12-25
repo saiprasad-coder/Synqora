@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SYNQORA turns plain-English business questions into validated PostgreSQL queries, analytics dashboards, and charts." />
+  <title>SYNQORA | Natural Language to SQL Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="/home.html" class="nav-brand" aria-label="SYNQORA Home">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0F172A" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
+
+    <div class="nav-links" id="publicNavLinks">
+      <a href="/home.html" class="nav-link" data-nav="home">Home</a>
+      <a href="/home.html#features" class="nav-link" data-nav="features">Features</a>
+      <a href="/how-it-works.html" class="nav-link" data-nav="how-it-works">How It Works</a>
+      <a href="/ask.html" class="nav-link" data-nav="ask">Ask</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-signin" data-nav="login">Sign In</a>
+      <a href="/register.html" class="nav-cta" data-nav="register">Register</a>
+      <button type="button" class="public-menu-btn" id="publicMenuBtn" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero Section (Clean, focused, no extra CTA buttons) -->
+  <section class="landing-hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          NATURAL LANGUAGE TO SQL
+        </span>
+
+        <h1>
+          Ask your data.<br />
+          Get validated <span class="text-orange">SQL</span><br />
+          in seconds.
+        </h1>
+
+        <p class="hero-lead hero-lead-centered-mobile">
+          SYNQORA empowers manufacturing and operations teams to query
+          production databases in plain English—with secure organization
+          workspaces, live analytics dashboards, and instant visualizations.
+        </p>
+
+        <div class="hero-stack">
+          <span class="mini-badge">FastAPI</span>
+          <span class="mini-badge">PostgreSQL</span>
+          <span class="mini-badge">qwen2.5-coder:7b</span>
+          <span class="mini-badge">SQLGlot</span>
+          <span class="mini-badge">Chart.js</span>
+        </div>
+      </div>
+
+      <!-- SaaS Product Preview Card (verified figures from synqora_db) -->
+      <div class="preview-card" aria-label="Example SQL query and verified result from synqora_db">
+        <div class="preview-topbar">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">synqora_db · SQL Preview</span>
+          <span class="live-badge">● PostgreSQL</span>
+        </div>
+
+        <div class="preview-question-box">
+          <span class="preview-q-label">Question</span>
+          <p class="preview-question">Which region produced the most paper?</p>
+        </div>
+
+        <pre class="preview-sql"><code><span class="kw">SELECT</span> r.region_name,
+       <span class="fn">SUM</span>(prod.quantity_tons) <span class="kw">AS</span> total_paper
+<span class="kw">FROM</span> production prod
+<span class="kw">JOIN</span> plants pl <span class="kw">ON</span> prod.plant_id = pl.plant_id
+<span class="kw">JOIN</span> regions r <span class="kw">ON</span> pl.region_id = r.region_id
+<span class="kw">WHERE</span> prod.product_type = <span class="str">'Paper'</span>
+<span class="kw">GROUP BY</span> r.region_name
+<span class="kw">ORDER BY</span> total_paper <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 1000;</code></pre>
+
+        <div class="preview-result">
+          <div class="preview-result-top">
+            <div>
+              <span class="result-label">Top paper-producing region</span>
+              <strong>South</strong>
+            </div>
+            <div class="result-metric">
+              <span class="metric-value">4,350</span>
+              <span class="metric-unit">tons</span>
+            </div>
+          </div>
+
+          <div class="preview-bars">
+            <div class="bar-row">
+              <span>South</span>
+              <div class="bar-track"><div class="bar-fill bar-orange" style="width:100%"></div></div>
+              <span class="bar-val">4,350</span>
+            </div>
+            <div class="bar-row">
+              <span>West</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:93%"></div></div>
+              <span class="bar-val">4,050</span>
+            </div>
+            <div class="bar-row">
+              <span>North</span>
+              <div class="bar-track"><div class="bar-fill bar-lavender" style="width:86%"></div></div>
+              <span class="bar-val">3,750</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-footer">
+          <span class="check-pill">✓ Validated SELECT · Read-Only</span>
+          <span class="meta-note">Verified from synqora_db</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section (3-Card Layout with High-Contrast Dark Center Card) -->
+  <section class="landing-features" id="features">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ENTERPRISE CAPABILITIES</span>
+        <h2>Built for modern business teams</h2>
+        <p>Everything needed to move from raw manufacturing tables to confident, repeatable decisions.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>Ask SYNQORA Naturally</h3>
+          <p>
+            Submit plain-English business questions and receive clean tables,
+            interactive charts, and reliable answers without writing SQL.
+          </p>
+          <span class="feature-tag">Self-Service Analytics</span>
+        </article>
+
+        <article class="feature-card feature-card-dark">
+          <div class="feature-card-dark-top">
+            <div class="feature-num">02</div>
+            <span class="feature-dark-pill">Live Insights</span>
+          </div>
+          <h3>Dashboard &amp; Reports</h3>
+          <p>
+            Monitor real production KPIs, regional comparisons, product mix,
+            monthly trends, and top-performing plants inside one unified workspace.
+          </p>
+          <div class="feature-mini-visual" aria-hidden="true">
+            <div class="mini-bar" style="height:44%"></div>
+            <div class="mini-bar mini-bar-lav" style="height:70%"></div>
+            <div class="mini-bar mini-bar-orange" style="height:92%"></div>
+            <div class="mini-bar" style="height:58%"></div>
+            <div class="mini-bar mini-bar-lav" style="height:80%"></div>
+          </div>
+          <span class="feature-tag">Real PostgreSQL Metrics</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>Secure Connections &amp; Uploads</h3>
+          <p>
+            Test PostgreSQL connectivity, store credentials encrypted on the
+            backend, and validate CSV or Excel spreadsheets before importing.
+          </p>
+          <span class="feature-tag">Enterprise Security</span>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer-min">
+  <div class="container footer-min-inner">
+    <a href="/home.html" class="nav-brand nav-brand-light">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1E293B" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
+
+    <div class="footer-min-links">
+      <a href="/home.html">Home</a>
+      <a href="/home.html#features">Features</a>
+      <a href="/how-it-works.html">How It Works</a>
+      <a href="/login.html">Sign In</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
