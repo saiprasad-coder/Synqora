@@ -119,4 +119,83 @@ def test_invalid_schema_relationships_structure_is_rejected():
     is_valid, errors = validate_semantic_config(config)
 
     assert is_valid is False
-    assert len(errors) > 0
+    assert len(errors) > 0  
+
+def test_empty_metrics_are_rejected():
+    config = load_semantic_config()
+    config["metrics"] = {}
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("No metrics defined" in error for error in errors)
+
+
+def test_empty_dimensions_are_rejected():
+    config = load_semantic_config()
+    config["dimensions"] = {}
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("No dimensions defined" in error for error in errors)
+
+
+def test_empty_table_columns_are_rejected():
+    config = load_semantic_config()
+    config["schema"]["tables"]["plants"]["columns"] = []
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("columns list" in error.lower() for error in errors)
+
+
+def test_missing_primary_key_is_rejected():
+    config = load_semantic_config()
+    del config["schema"]["tables"]["plants"]["primary_key"]
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("primary key" in error.lower() for error in errors)
+
+
+def test_unknown_metric_column_is_rejected():
+    config = load_semantic_config()
+    config["metrics"]["total_production_tons"]["expression"] = "SUM(unknown_column)"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unknown_column" in error for error in errors)
+
+
+def test_unsupported_metric_expression_is_rejected():
+    config = load_semantic_config()
+    config["metrics"]["total_production_tons"]["expression"] = "DROP TABLE production"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("unsupported expression" in error.lower() for error in errors)
+
+
+def test_invalid_business_rules_structure_is_rejected():
+    config = load_semantic_config()
+    config["schema"]["business_rules"] = "invalid"
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("business_rules" in error for error in errors)
+
+
+def test_invalid_business_rule_item_is_rejected():
+    config = load_semantic_config()
+    config["schema"]["business_rules"] = ["Valid business rule", ""]
+
+    is_valid, errors = validate_semantic_config(config)
+
+    assert is_valid is False
+    assert any("business rule" in error.lower() for error in errors)
