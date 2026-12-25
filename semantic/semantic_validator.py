@@ -1,12 +1,29 @@
-﻿def validate_semantic_config(config):
+﻿import re
+
+
+def _valid_column_reference(reference, tables):
+    """Validate table.column references."""
+    if not isinstance(reference, str) or reference.count(".") != 1:
+        return False
+
+    table_name, column_name = reference.split(".", 1)
+
+    return (
+        table_name in tables
+        and isinstance(tables[table_name], dict)
+        and column_name in tables[table_name].get("columns", [])
+    )
+
+
+def validate_semantic_config(config):
     errors = []
 
     if not isinstance(config, dict):
         return False, ["Semantic configuration must be a dictionary."]
 
-    metrics = config.get("metrics", {})
-    dimensions = config.get("dimensions", {})
-    schema = config.get("schema", {})
+    metrics = config.get("metrics")
+    dimensions = config.get("dimensions")
+    schema = config.get("schema")
 
     if not isinstance(metrics, dict):
         return False, ["Metrics must be a dictionary."]
@@ -17,7 +34,7 @@
     if not isinstance(schema, dict):
         return False, ["Schema must be a dictionary."]
 
-    tables = schema.get("tables", {})
+    tables = schema.get("tables")
 
     if not isinstance(tables, dict):
         return False, ["Tables must be a dictionary."]
@@ -31,27 +48,35 @@
     if not tables:
         errors.append("No database tables defined.")
 
-    # Validate table definitions
+    # Validate tables
     for table_name, table in tables.items():
 
         if not isinstance(table, dict):
             errors.append(f"Table '{table_name}' must be a dictionary.")
             continue
 
-        columns = table.get("columns", [])
+        columns = table.get("columns")
 
-        if not isinstance(columns, list):
-            errors.append(f"Table '{table_name}' columns must be a list.")
+        if (
+            not isinstance(columns, list)
+            or not columns
+            or not all(isinstance(c, str) and c.strip() for c in columns)
+        ):
+            errors.append(
+                f"Table '{table_name}' must have a non-empty columns list."
+            )
             continue
+
+        if len(columns) != len(set(columns)):
+            errors.append(f"Table '{table_name}' has duplicate columns.")
 
         primary_key = table.get("primary_key")
 
-        if primary_key and primary_key not in columns:
+        if not primary_key or primary_key not in columns:
             errors.append(
-                f"Table '{table_name}' has invalid primary key '{primary_key}'."
+                f"Table '{table_name}' has an invalid primary key."
             )
 
-        # Validate foreign keys
         foreign_keys = table.get("foreign_keys", [])
 
         if not isinstance(foreign_keys, list):
@@ -64,20 +89,19 @@
 
             if not isinstance(foreign_key, dict):
                 errors.append(
-                    f"Table '{table_name}' contains an invalid foreign key entry."
+                    f"Table '{table_name}' has an invalid foreign key entry."
                 )
                 continue
 
             column = foreign_key.get("column")
-            reference = foreign_key.get("references", "")
+            reference = foreign_key.get("references")
 
             if column not in columns:
                 errors.append(
-                    f"Table '{table_name}' has invalid foreign key column '{column}'."
+                    f"Table '{table_name}' has an invalid foreign key column."
                 )
-                continue
 
-            if not isinstance(reference, str) or "." not in reference:
+            if not isinstance(reference, str) or reference.count(".") != 1:
                 errors.append(
                     f"Table '{table_name}' has invalid foreign key reference '{reference}'."
                 )
@@ -89,12 +113,20 @@
                 errors.append(
                     f"Foreign key references unknown table '{referenced_table}'."
                 )
-            elif referenced_column not in tables[referenced_table].get("columns", []):
+            elif (
+                not isinstance(tables[referenced_table], dict)
+                or referenced_column not in tables[referenced_table].get("columns", [])
+            ):
                 errors.append(
                     f"Foreign key references unknown column '{reference}'."
                 )
 
     # Validate metrics
+    pattern = (
+        r"\s*(?:SUM|AVG|COUNT|MIN|MAX)\s*"
+        r"\(\s*(?:\*|[a-zA-Z_][a-zA-Z0-9_]*)\s*\)\s*"
+    )
+
     for metric_name, metric in metrics.items():
 
         if not isinstance(metric, dict):
@@ -102,23 +134,42 @@
             continue
 
         table_name = metric.get("table")
-        expression = metric.get("expression", "")
+        expression = metric.get("expression")
 
         if table_name not in tables:
             errors.append(
                 f"Metric '{metric_name}' references unknown table '{table_name}'."
             )
+            continue
 
-        if not isinstance(expression, str) or not expression.strip():
+        if not isinstance(expression, str) or not re.fullmatch(
+            pattern, expression, re.IGNORECASE
+        ):
             errors.append(
-                f"Metric '{metric_name}' has no valid expression."
+                f"Metric '{metric_name}' has an unsupported expression."
             )
+            continue
 
-    # Validate dimensions and join paths
+        column = re.search(
+            r"\(\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\)",
+            expression
+        )
+
+        if column:
+            column_name = column.group(1)
+
+            if column_name not in tables[table_name].get("columns", []):
+                errors.append(
+                    f"Metric '{metric_name}' references unknown column '{column_name}'."
+                )
+
+    # Validate dimensions
     for dimension_name, dimension in dimensions.items():
 
         if not isinstance(dimension, dict):
-            errors.append(f"Dimension '{dimension_name}' must be a dictionary.")
+            errors.append(
+                f"Dimension '{dimension_name}' must be a dictionary."
+            )
             continue
 
         table_name = dimension.get("table")
@@ -147,31 +198,21 @@
 
         for relationship in join_path:
 
-            if not isinstance(relationship, str) or "=" not in relationship:
+            if not isinstance(relationship, str) or relationship.count("=") != 1:
                 errors.append(
                     f"Dimension '{dimension_name}' has an invalid join relationship."
                 )
                 continue
 
-            left, right = relationship.split("=", 1)
+            left, right = relationship.split("=")
 
-            for reference in (left.strip(), right.strip()):
-
-                if "." not in reference:
-                    errors.append(
-                        f"Dimension '{dimension_name}' has invalid join reference '{reference}'."
-                    )
-                    continue
-
-                ref_table, ref_column = reference.split(".", 1)
-
-                if (
-                    ref_table not in tables
-                    or ref_column not in tables[ref_table].get("columns", [])
-                ):
-                    errors.append(
-                        f"Dimension '{dimension_name}' references unknown join column '{reference}'."
-                    )
+            if (
+                not _valid_column_reference(left.strip(), tables)
+                or not _valid_column_reference(right.strip(), tables)
+            ):
+                errors.append(
+                    f"Dimension '{dimension_name}' references an unknown join column."
+                )
 
     # Validate schema relationships
     relationships = schema.get("relationships", [])
@@ -181,29 +222,30 @@
     else:
         for relationship in relationships:
 
-            if not isinstance(relationship, str) or "=" not in relationship:
+            if not isinstance(relationship, str) or relationship.count("=") != 1:
                 errors.append("Schema contains an invalid relationship.")
                 continue
 
-            left, right = relationship.split("=", 1)
+            left, right = relationship.split("=")
 
-            for reference in (left.strip(), right.strip()):
+            if (
+                not _valid_column_reference(left.strip(), tables)
+                or not _valid_column_reference(right.strip(), tables)
+            ):
+                errors.append(
+                    "Schema relationship references an unknown column."
+                )
 
-                if "." not in reference:
-                    errors.append(
-                        f"Schema contains invalid relationship reference '{reference}'."
-                    )
-                    continue
+    # Validate business rules
+    business_rules = schema.get("business_rules", [])
 
-                ref_table, ref_column = reference.split(".", 1)
-
-                if (
-                    ref_table not in tables
-                    or ref_column not in tables[ref_table].get("columns", [])
-                ):
-                    errors.append(
-                        f"Schema relationship references unknown column '{reference}'."
-                    )
+    if not isinstance(business_rules, list):
+        errors.append("Schema business_rules must be a list.")
+    elif not all(
+        isinstance(rule, str) and rule.strip()
+        for rule in business_rules
+    ):
+        errors.append("Schema contains an invalid business rule.")
 
     if errors:
         return False, errors
