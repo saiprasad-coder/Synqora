@@ -1,4 +1,4 @@
-/* script.js – SYNQORA Ask workspace logic */
+/* script.js – Simplified Ask SYNQORA workspace logic */
 
 let chartInstance = null;
 
@@ -14,7 +14,9 @@ function fill(btnOrText) {
   input.focus();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  await SYNQORA.initAuthShell("ask");
+
   const input = document.getElementById("question");
   const askBtn = document.getElementById("askBtn");
   const copyBtn = document.getElementById("copySqlBtn");
@@ -26,15 +28,16 @@ document.addEventListener("DOMContentLoaded", () => {
         ask();
       }
     });
+
+    // Support re-running a question from Query History (?q=...)
+    const presetQ = new URLSearchParams(window.location.search).get("q");
+    if (presetQ) {
+      input.value = presetQ;
+    }
   }
 
-  if (askBtn) {
-    askBtn.addEventListener("click", ask);
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", copySql);
-  }
+  if (askBtn) askBtn.addEventListener("click", ask);
+  if (copyBtn) copyBtn.addEventListener("click", copySql);
 
   document.querySelectorAll(".example-btn").forEach((btn) => {
     btn.addEventListener("click", () => fill(btn));
@@ -53,41 +56,27 @@ async function ask() {
     return;
   }
 
-  // Reset UI and lock button while request is in flight
   setError("");
   setResults(null);
   setSpinner(true);
   if (askBtn) askBtn.disabled = true;
 
   try {
-    const res = await fetch("/ask", {
+    const { ok, status, data } = await SYNQORA.apiFetch("/ask", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
 
-    const contentType = res.headers.get("content-type") || "";
-    let data = null;
-
-    if (contentType.includes("application/json")) {
-      data = await res.json();
-    } else {
-      const text = await res.text();
-      setSpinner(false);
-      setError(text || `Request failed with status ${res.status}.`);
-      return;
-    }
-
     setSpinner(false);
 
-    if (!res.ok) {
-      setError(data.detail || data.error || `Request failed (${res.status}).`);
+    if (!ok) {
+      setError(data.detail || data.error || `Request failed (${status}).`);
       return;
     }
 
     if (data.status === "rejected") {
       setError(
-        data.validation_message || "Query was rejected by SQL validation.",
+        data.validation_message || "This question could not be processed.",
         data.generated_sql
       );
       return;
@@ -101,7 +90,7 @@ async function ask() {
     setResults(data);
   } catch (err) {
     setSpinner(false);
-    setError("Network error — make sure the SYNQORA FastAPI server is running.");
+    setError("Unable to reach the server. Please verify SYNQORA is running.");
   } finally {
     if (askBtn) askBtn.disabled = false;
   }
@@ -109,9 +98,7 @@ async function ask() {
 
 function setSpinner(on) {
   const spinner = document.getElementById("spinner");
-  if (spinner) {
-    spinner.classList.toggle("active", Boolean(on));
-  }
+  if (spinner) spinner.classList.toggle("active", Boolean(on));
 }
 
 function setError(msg, sql = null) {
@@ -126,8 +113,8 @@ function setError(msg, sql = null) {
 
   box.style.display = "block";
   box.innerHTML =
-    `<strong>Notice:</strong> ${escHtml(msg)}` +
-    (sql ? `<pre class="error-sql">${escHtml(sql)}</pre>` : "");
+    `<strong>Notice:</strong> ${SYNQORA.escHtml(msg)}` +
+    (sql ? `<pre class="error-sql">${SYNQORA.escHtml(sql)}</pre>` : "");
 }
 
 function setResults(data) {
@@ -142,18 +129,26 @@ function setResults(data) {
 
   wrap.hidden = false;
 
-  // Generated SQL
-  const sqlBlock = document.getElementById("sqlBlock");
-  if (sqlBlock) {
-    sqlBlock.textContent = data.generated_sql || "";
+  // Collapse expandable SQL by default on new results for business focus
+  const sqlDetails = document.getElementById("sqlDetails");
+  if (sqlDetails) sqlDetails.open = false;
+
+  const statusBadge = document.getElementById("statusBadge");
+  if (statusBadge) {
+    statusBadge.textContent = data.validation_message
+      ? `Query Validated & Executed`
+      : "Executed Successfully";
+    statusBadge.className = "status-pill status-success";
   }
 
-  // Row count badge
-  const rowCountBadge = document.getElementById("rowCountBadge");
+  const sqlBlock = document.getElementById("sqlBlock");
+  if (sqlBlock) sqlBlock.textContent = data.generated_sql || "";
+
   const columns = Array.isArray(data.columns) ? data.columns : [];
   const items = Array.isArray(data.data) ? data.data : [];
   const rowCount = typeof data.row_count === "number" ? data.row_count : items.length;
 
+  const rowCountBadge = document.getElementById("rowCountBadge");
   if (rowCountBadge) {
     rowCountBadge.textContent = `${rowCount} ${rowCount === 1 ? "row" : "rows"}`;
   }
@@ -163,7 +158,6 @@ function setResults(data) {
   const emptyMsg = document.getElementById("emptyMessage");
   if (tbl) {
     tbl.innerHTML = "";
-
     const thead = tbl.createTHead();
     const hr = thead.insertRow();
     columns.forEach((col) => {
@@ -183,11 +177,9 @@ function setResults(data) {
     });
   }
 
-  if (emptyMsg) {
-    emptyMsg.hidden = items.length > 0;
-  }
+  if (emptyMsg) emptyMsg.hidden = items.length > 0;
 
-  // Chart rendering (Chart.js) — when 2 columns: 1 label + 1 numeric
+  // Chart.js visualization
   const chartWrap = document.getElementById("chartWrap");
   const canvas = document.getElementById("myChart");
   destroyChart();
@@ -229,26 +221,15 @@ function setResults(data) {
 
     if (labels && values) {
       chartWrap.hidden = false;
-      const ctx = canvas.getContext("2d");
-
-      const palette = [
-        "#FF6B35",
-        "#0F172A",
-        "#7C3AED",
-        "#F59E0B",
-        "#334155",
-        "#A78BFA",
-      ];
-      const bgColors = values.map((_, idx) => palette[idx % palette.length]);
-
-      chartInstance = new Chart(ctx, {
+      const palette = ["#FF6B35", "#0F172A", "#7C3AED", "#F59E0B", "#334155", "#A78BFA"];
+      chartInstance = new Chart(canvas.getContext("2d"), {
         type: "bar",
         data: {
           labels,
           datasets: [{
             label: valueCol,
             data: values,
-            backgroundColor: bgColors,
+            backgroundColor: values.map((_, idx) => palette[idx % palette.length]),
             borderRadius: 7,
             borderSkipped: false,
             maxBarThickness: 64,
@@ -270,23 +251,13 @@ function setResults(data) {
           scales: {
             x: {
               grid: { display: false },
-              title: {
-                display: true,
-                text: labelCol,
-                color: "#0F172A",
-                font: { weight: "700" },
-              },
+              title: { display: true, text: labelCol, color: "#0F172A", font: { weight: "700" } },
               ticks: { color: "#334155" },
             },
             y: {
               beginAtZero: true,
-              grid: { color: "#E3E1F2" },
-              title: {
-                display: true,
-                text: valueCol,
-                color: "#0F172A",
-                font: { weight: "700" },
-              },
+              grid: { color: "#E4E3F0" },
+              title: { display: true, text: valueCol, color: "#0F172A", font: { weight: "700" } },
               ticks: { color: "#334155" },
             },
           },
@@ -318,14 +289,10 @@ async function copySql() {
     await navigator.clipboard.writeText(sql);
     const original = copyBtn.textContent;
     copyBtn.textContent = "Copied!";
-    setTimeout(() => {
-      copyBtn.textContent = original;
-    }, 1600);
+    setTimeout(() => { copyBtn.textContent = original; }, 1500);
   } catch {
     copyBtn.textContent = "Copy failed";
-    setTimeout(() => {
-      copyBtn.textContent = "Copy SQL";
-    }, 1600);
+    setTimeout(() => { copyBtn.textContent = "Copy SQL"; }, 1500);
   }
 }
 
@@ -337,13 +304,4 @@ function formatCell(value) {
       : value.toLocaleString(undefined, { maximumFractionDigits: 2 });
   }
   return String(value);
-}
-
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }

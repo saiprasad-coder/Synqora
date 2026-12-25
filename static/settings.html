@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Security | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="settings-page">
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Fixed Dark Navy Sidebar -->
+  <aside class="sidebar" id="appSidebar" aria-label="Workspace navigation">
+    <div class="sidebar-brand">
+      <a href="/dashboard.html" class="nav-brand nav-brand-light">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#172445" />
+          <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF642D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+        </svg>
+        <span>SYNQORA</span>
+      </a>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard.html" class="sidebar-link" data-sidebar="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="/database.html" class="sidebar-link" data-sidebar="database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        <span>Database Connectivity</span>
+      </a>
+      <a href="/upload.html" class="sidebar-link" data-sidebar="upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Data Upload</span>
+      </a>
+      <a href="/ask.html" class="sidebar-link" data-sidebar="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Ask SYNQORA</span>
+      </a>
+      <a href="/history.html" class="sidebar-link" data-sidebar="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Query History</span>
+      </a>
+      <a href="/reports.html" class="sidebar-link" data-sidebar="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Analytics / Reports</span>
+      </a>
+      <a href="/settings.html" class="sidebar-link active" data-sidebar="settings" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-logout" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <!-- Top Header: SYNQORA logo left, Notifications + User Profile/Org right -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <a href="/dashboard.html" class="st-topbar-brand" aria-label="SYNQORA Dashboard">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0B1428" />
+            <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF642D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+          </svg>
+          <span>SYNQORA</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <div class="popover-anchor">
+          <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-dot" id="notifDot" style="display:none"></span>
+          </button>
+          <div class="popover-menu" id="notifMenu">
+            <div class="popover-header">
+              <strong>Notifications</strong>
+              <span>Account &amp; security status</span>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="notif-item"><strong>Loading…</strong>Checking account security status.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="popover-anchor">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu">
+            <span class="avatar" data-user-initials>U</span>
+            <span class="st-profile-meta">
+              <span class="profile-name" data-user-name>User</span>
+              <span class="st-profile-org" data-org-name>Organization</span>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C687B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="popover-menu" id="profileMenu">
+            <div class="popover-header">
+              <strong data-user-name>User</strong>
+              <span data-user-email>email</span>
+            </div>
+            <a href="/dashboard.html" class="popover-item">Dashboard</a>
+            <button type="button" class="popover-item danger" data-logout>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Settings & Security Header Banner with subtle security illustration -->
+      <section class="st-hero-banner">
+        <div>
+          <span class="st-eyebrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Account &amp; Protection
+          </span>
+          <h1>Settings &amp; Security</h1>
+          <p>Manage your account details and security preferences.</p>
+        </div>
+
+        <div class="st-hero-illustration" aria-hidden="true">
+          <svg width="168" height="118" viewBox="0 0 168 118" fill="none">
+            <circle cx="96" cy="59" r="50" fill="#E3DEFC" opacity="0.7" />
+            <circle cx="136" cy="24" r="10" fill="#FFD9CA" opacity="0.85" />
+            <circle cx="42" cy="92" r="7" fill="#FFFFFF" opacity="0.9" />
+            <rect x="30" y="34" width="60" height="44" rx="10" fill="#FFFFFF" stroke="#DCD7FA" stroke-width="2" />
+            <rect x="42" y="47" width="36" height="6" rx="3" fill="#E3DEFC" />
+            <rect x="42" y="59" width="24" height="6" rx="3" fill="#F0EDFE" />
+            <path d="M98 20L128 31V58C128 77.5 114.6 93.2 98 99C81.4 93.2 68 77.5 68 58V31L98 20Z" fill="#0B1428" />
+            <path d="M98 28L120 36.2V57C120 71.8 110 84.1 98 89.2C86 84.1 76 71.8 76 57V36.2L98 28Z" fill="#172445" />
+            <rect x="88" y="54" width="20" height="16" rx="4" fill="#FFFFFF" />
+            <path d="M92 54V49.5C92 46.186 94.686 43.5 98 43.5C101.314 43.5 104 46.186 104 49.5V54" stroke="#EDE9FE" stroke-width="3" stroke-linecap="round" />
+            <circle cx="98" cy="61.5" r="2.2" fill="#0B1428" />
+            <circle cx="128" cy="78" r="14" fill="#FF642D" stroke="#FFFFFF" stroke-width="3" />
+            <path d="M122.5 78.2L126.2 81.9L134 74" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Profile & Organization + Change Password Cards -->
+      <div class="st-cards-grid">
+        <!-- Profile & Organization Card -->
+        <section class="st-card">
+          <div class="st-card-header">
+            <div class="st-card-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Profile &amp; Organization</h2>
+              <p>Update your display name and organization workspace title.</p>
+            </div>
+          </div>
+
+          <div id="profileAlert" class="alert hidden" role="alert"></div>
+
+          <form id="profileForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="profileFullName">Full Name</label>
+              <input
+                type="text"
+                id="profileFullName"
+                class="form-control"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="140"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="profileOrgName">Organization Name</label>
+              <input
+                type="text"
+                id="profileOrgName"
+                class="form-control"
+                placeholder="Enter your organization name"
+                minlength="2"
+                maxlength="160"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="profileEmail">Work Email (read-only)</label>
+              <div class="st-readonly-wrap">
+                <input
+                  type="email"
+                  id="profileEmail"
+                  class="form-control"
+                  disabled
+                  aria-describedby="emailReadonlyHint"
+                />
+                <span class="st-lock-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+              </div>
+              <span id="emailReadonlyHint" class="form-hint">Work email uniquely identifies your account and cannot be changed here.</span>
+            </div>
+
+            <div class="st-form-actions">
+              <button type="submit" id="saveProfileBtn" class="btn btn-st-orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Change Password Card -->
+        <section class="st-card">
+          <div class="st-card-header">
+            <div class="st-card-icon st-card-icon-orange" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Change Password</h2>
+              <p>Rotate your password securely. Other active sessions will be signed out.</p>
+            </div>
+          </div>
+
+          <div id="pwdAlert" class="alert hidden" role="alert"></div>
+
+          <form id="pwdForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="currentPwd">Current Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="currentPwd"
+                  class="form-control"
+                  placeholder="Enter current password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="st-eye-btn" data-eye-target="currentPwd" aria-label="Show current password">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="newPwd">New Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="newPwd"
+                  class="form-control"
+                  placeholder="Create a strong new password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="st-eye-btn" data-eye-target="newPwd" aria-label="Show new password">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmNewPwd">Confirm New Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="confirmNewPwd"
+                  class="form-control"
+                  placeholder="Re-enter new password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button type="button" class="st-eye-btn" data-eye-target="confirmNewPwd" aria-label="Show confirm password">
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="st-pwd-rules" aria-live="polite">
+              <span class="st-rule" id="ruleLength">8+ characters</span>
+              <span class="st-rule" id="ruleLetter">At least 1 letter</span>
+              <span class="st-rule" id="ruleNumber">At least 1 number</span>
+              <span class="st-rule" id="ruleMatch">Passwords match</span>
+            </div>
+
+            <div class="st-form-actions">
+              <button type="submit" id="changePwdBtn" class="btn btn-st-navy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Update Password</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Security Overview Card (Live Backend Details Only) -->
+      <section class="st-card" aria-labelledby="securityOverviewHeading">
+        <div class="st-card-header">
+          <div class="st-card-icon st-card-icon-navy" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="securityOverviewHeading">Security Overview</h2>
+            <p>Active cryptographic safeguards and session telemetry reported by the backend.</p>
+          </div>
+        </div>
+
+        <div class="st-security-grid">
+          <div class="st-sec-tile">
+            <div class="st-sec-tile-top">
+              <span class="st-sec-label">Password Hashing</span>
+              <span class="status-pill status-success">Active</span>
+            </div>
+            <div class="st-sec-value" id="secHashing">Loading…</div>
+            <p class="st-sec-note">Memory-hard password hashing via <code>argon2-cffi</code>; plain-text passwords are never stored.</p>
+          </div>
+
+          <div class="st-sec-tile">
+            <div class="st-sec-tile-top">
+              <span class="st-sec-label">Credential Encryption</span>
+              <span class="status-pill status-success">Active</span>
+            </div>
+            <div class="st-sec-value" id="secEncryption">Loading…</div>
+            <p class="st-sec-note" id="secEncryptionNote">Protects saved database connection passwords at rest on the server.</p>
+          </div>
+
+          <div class="st-sec-tile">
+            <div class="st-sec-tile-top">
+              <span class="st-sec-label">Active Sessions</span>
+              <span class="status-pill status-neutral" id="secSessionBadge">Checking</span>
+            </div>
+            <div class="st-sec-value" id="secSessions">—</div>
+            <p class="st-sec-note">Non-expired HttpOnly sessions tracked in PostgreSQL as SHA-256 hashes.</p>
+          </div>
+        </div>
+
+        <div class="st-account-strip">
+          <div>Role: <strong id="metaRole">—</strong></div>
+          <div>Last Sign-In: <strong id="metaLastLogin">—</strong></div>
+          <div>Member Since: <strong id="metaCreated">—</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  function showAlert(id, type, message) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.className = `alert alert-${type}`;
+    box.textContent = message;
+  }
+
+  function hideAlert(id) {
+    const box = document.getElementById(id);
+    if (!box) return;
+    box.className = "alert hidden";
+    box.textContent = "";
+  }
+
+  // Eye icon show/hide password toggles
+  function wireEyeToggles() {
+    document.querySelectorAll(".st-eye-btn[data-eye-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.eyeTarget);
+        if (!input) return;
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        btn.querySelector(".icon-eye").classList.toggle("hidden", !showing);
+        btn.querySelector(".icon-eye-off").classList.toggle("hidden", showing);
+        btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      });
+    });
+  }
+
+  // Live password strength checklist
+  function updatePasswordChecklist() {
+    const pwd = document.getElementById("newPwd").value;
+    const confirm = document.getElementById("confirmNewPwd").value;
+    document.getElementById("ruleLength").classList.toggle("met", pwd.length >= 8);
+    document.getElementById("ruleLetter").classList.toggle("met", /[A-Za-z]/.test(pwd));
+    document.getElementById("ruleNumber").classList.toggle("met", /\d/.test(pwd));
+    document.getElementById("ruleMatch").classList.toggle("met", pwd.length > 0 && pwd === confirm);
+  }
+
+  async function loadSettingsData() {
+    const { ok, data } = await SYNQORA.apiFetch("/api/settings");
+    if (!ok) {
+      showAlert("profileAlert", "error", data.detail || "Unable to load settings.");
+      return;
+    }
+
+    const profile = data.profile || {};
+    const sec = data.security || {};
+
+    document.getElementById("profileFullName").value = profile.full_name || "";
+    document.getElementById("profileOrgName").value = profile.organization_name || "";
+    document.getElementById("profileEmail").value = profile.email || "";
+
+    document.getElementById("secHashing").textContent = sec.password_hashing || "Argon2id";
+    const encRaw = String(sec.credential_encryption || "Fernet");
+    const encShort = encRaw.split(" ")[0] || "Fernet";
+    document.getElementById("secEncryption").textContent = encShort;
+    if (encRaw.includes("(")) {
+      document.getElementById("secEncryptionNote").textContent =
+        `${encRaw.replace(/^Fernet\s*/, "")} protecting saved database credentials at rest.`;
+    }
+
+    const count = Number(sec.active_sessions ?? 0);
+    document.getElementById("secSessions").textContent = `${count}`;
+    const badge = document.getElementById("secSessionBadge");
+    badge.textContent = count === 1 ? "1 Current" : `${count} Active`;
+    badge.className = `status-pill ${count > 0 ? "status-success" : "status-neutral"}`;
+
+    document.getElementById("metaRole").textContent = (profile.role || "user").toUpperCase();
+    document.getElementById("metaLastLogin").textContent = SYNQORA.formatDateTime(profile.last_login_at);
+    document.getElementById("metaCreated").textContent = SYNQORA.formatDateTime(profile.created_at);
+
+    SYNQORA.populateNotifications([
+      {
+        title: "Security Active",
+        detail: `${sec.password_hashing || "Argon2id"} hashing & ${encShort} encryption enabled.`,
+      },
+      {
+        title: "Active Sessions",
+        detail: `${count} active session${count === 1 ? "" : "s"} currently signed in to your account.`,
+      },
+    ]);
+  }
+
+  // Profile & Organization Submit
+  document.getElementById("profileForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAlert("profileAlert");
+
+    const full_name = document.getElementById("profileFullName").value.trim();
+    const organization_name = document.getElementById("profileOrgName").value.trim();
+
+    if (full_name.length < 2) {
+      showAlert("profileAlert", "error", "Full name must be at least 2 characters.");
+      document.getElementById("profileFullName").focus();
+      return;
+    }
+    if (organization_name.length < 2) {
+      showAlert("profileAlert", "error", "Organization name must be at least 2 characters.");
+      document.getElementById("profileOrgName").focus();
+      return;
+    }
+
+    const btn = document.getElementById("saveProfileBtn");
+    const labelSpan = btn.querySelector("span");
+    btn.disabled = true;
+    labelSpan.textContent = "Saving…";
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/settings/profile", {
+        method: "PATCH",
+        body: JSON.stringify({ full_name, organization_name }),
+      });
+
+      if (!ok) {
+        showAlert("profileAlert", "error", data.detail || "Could not update profile settings.");
+        return;
+      }
+
+      showAlert("profileAlert", "success", data.message || "Profile and organization updated.");
+      SYNQORA.user = { ...SYNQORA.user, full_name, organization_name };
+      SYNQORA.applyUserToShell(SYNQORA.user);
+    } catch {
+      showAlert("profileAlert", "error", "Unable to reach the server. Please try again.");
+    } finally {
+      btn.disabled = false;
+      labelSpan.textContent = "Save Changes";
+    }
+  });
+
+  // Change Password Submit
+  document.getElementById("pwdForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAlert("pwdAlert");
+
+    const current_password = document.getElementById("currentPwd").value;
+    const new_password = document.getElementById("newPwd").value;
+    const confirm_password = document.getElementById("confirmNewPwd").value;
+
+    if (!current_password) {
+      showAlert("pwdAlert", "error", "Please enter your current password.");
+      document.getElementById("currentPwd").focus();
+      return;
+    }
+    if (new_password.length < 8) {
+      showAlert("pwdAlert", "error", "New password must be at least 8 characters long.");
+      document.getElementById("newPwd").focus();
+      return;
+    }
+    if (!/[A-Za-z]/.test(new_password) || !/\d/.test(new_password)) {
+      showAlert("pwdAlert", "error", "New password must include at least one letter and one number.");
+      document.getElementById("newPwd").focus();
+      return;
+    }
+    if (new_password !== confirm_password) {
+      showAlert("pwdAlert", "error", "New password and confirmation do not match.");
+      document.getElementById("confirmNewPwd").focus();
+      return;
+    }
+
+    const btn = document.getElementById("changePwdBtn");
+    const labelSpan = btn.querySelector("span");
+    btn.disabled = true;
+    labelSpan.textContent = "Updating…";
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/settings/change-password", {
+        method: "POST",
+        body: JSON.stringify({ current_password, new_password, confirm_password }),
+      });
+
+      if (!ok) {
+        showAlert("pwdAlert", "error", data.detail || "Password change failed.");
+        return;
+      }
+
+      showAlert("pwdAlert", "success", data.message || "Password updated successfully.");
+      document.getElementById("pwdForm").reset();
+      updatePasswordChecklist();
+      await loadSettingsData();
+    } catch {
+      showAlert("pwdAlert", "error", "Unable to reach the server. Please try again.");
+    } finally {
+      btn.disabled = false;
+      labelSpan.textContent = "Update Password";
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    wireEyeToggles();
+    document.getElementById("newPwd").addEventListener("input", updatePasswordChecklist);
+    document.getElementById("confirmNewPwd").addEventListener("input", updatePasswordChecklist);
+
+    const user = await SYNQORA.initAuthShell("settings");
+    if (user) await loadSettingsData();
+  });
+</script>
+</body>
+</html>

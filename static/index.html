@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SYNQORA converts plain-English business questions into validated PostgreSQL queries, tables, and charts using FastAPI, Ollama (qwen2.5-coder:7b), and Chart.js." />
+  <meta name="description" content="SYNQORA turns plain-English business questions into validated PostgreSQL queries, analytics dashboards, and charts." />
   <title>SYNQORA | Natural Language to SQL Analytics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Primary navigation">
-    <a href="/" class="nav-brand" aria-label="SYNQORA Home">
+    <a href="/home.html" class="nav-brand" aria-label="SYNQORA Home">
       <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect width="32" height="32" rx="9" fill="#0F172A" />
         <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -23,70 +23,70 @@
       <span>SYNQORA</span>
     </a>
 
-    <div class="nav-links">
-      <a href="/" class="active">Home</a>
-      <a href="#features">Features</a>
-      <a href="/how-it-works.html">How It Works</a>
-      <a href="/ask.html">Ask</a>
-      <a href="/ask.html" class="nav-cta">Start Asking</a>
+    <div class="nav-links" id="publicNavLinks">
+      <a href="/home.html" class="nav-link" data-nav="home">Home</a>
+      <a href="/home.html#features" class="nav-link" data-nav="features">Features</a>
+      <a href="/how-it-works.html" class="nav-link" data-nav="how-it-works">How It Works</a>
+      <a href="/ask.html" class="nav-link" data-nav="ask">Ask</a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="/login.html" class="nav-signin" data-nav="login">Sign In</a>
+      <a href="/register.html" class="nav-cta" data-nav="register">Register</a>
+      <button type="button" class="public-menu-btn" id="publicMenuBtn" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </nav>
 </header>
 
 <main>
-  <!-- Hero Section -->
+  <!-- Hero Section (Clean, focused, no extra CTA buttons) -->
   <section class="landing-hero">
-    <div class="hero-content">
-      <span class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        NATURAL LANGUAGE TO SQL
-      </span>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          NATURAL LANGUAGE TO SQL
+        </span>
 
-      <h1>
-        Ask your data.<br />
-        Get validated <span class="text-orange">SQL</span><br />
-        in seconds.
-      </h1>
+        <h1>
+          Ask your data.<br />
+          Get validated <span class="text-orange">SQL</span><br />
+          in seconds.
+        </h1>
 
-      <p class="hero-lead">
-        SYNQORA turns plain-English manufacturing questions into safe,
-        schema-aware PostgreSQL queries—running locally with Ollama
-        (<code>qwen2.5-coder:7b</code>), validating with SQLGlot, and
-        visualizing results instantly.
-      </p>
+        <p class="hero-lead hero-lead-centered-mobile">
+          SYNQORA empowers manufacturing and operations teams to query
+          production databases in plain English—with secure organization
+          workspaces, live analytics dashboards, and instant visualizations.
+        </p>
 
-      <div class="hero-buttons">
-        <a href="/ask.html" class="btn btn-primary">Start Asking →</a>
-        <a href="/how-it-works.html" class="btn btn-outline">See How It Works</a>
-      </div>
-
-      <div class="hero-stack">
-        <span>Powered by</span>
-        <div class="stack-badges">
+        <div class="hero-stack">
           <span class="mini-badge">FastAPI</span>
           <span class="mini-badge">PostgreSQL</span>
           <span class="mini-badge">qwen2.5-coder:7b</span>
+          <span class="mini-badge">SQLGlot</span>
           <span class="mini-badge">Chart.js</span>
         </div>
       </div>
-    </div>
 
-    <!-- SaaS Product Preview Card (verified figures from synqora_db) -->
-    <div class="preview-card" aria-label="Example SQL query and verified result from synqora_db">
-      <div class="preview-topbar">
-        <div class="window-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
+      <!-- SaaS Product Preview Card (verified figures from synqora_db) -->
+      <div class="preview-card" aria-label="Example SQL query and verified result from synqora_db">
+        <div class="preview-topbar">
+          <div class="window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">synqora_db · SQL Preview</span>
+          <span class="live-badge">● PostgreSQL</span>
         </div>
-        <span class="preview-title">synqora_db · SQL Preview</span>
-        <span class="live-badge">● PostgreSQL</span>
-      </div>
 
-      <div class="preview-question-box">
-        <span class="preview-q-label">Question</span>
-        <p class="preview-question">Which region produced the most paper?</p>
-      </div>
+        <div class="preview-question-box">
+          <span class="preview-q-label">Question</span>
+          <p class="preview-question">Which region produced the most paper?</p>
+        </div>
 
-      <pre class="preview-sql"><code><span class="kw">SELECT</span> r.region_name,
+        <pre class="preview-sql"><code><span class="kw">SELECT</span> r.region_name,
        <span class="fn">SUM</span>(prod.quantity_tons) <span class="kw">AS</span> total_paper
 <span class="kw">FROM</span> production prod
 <span class="kw">JOIN</span> plants pl <span class="kw">ON</span> prod.plant_id = pl.plant_id
@@ -96,150 +96,119 @@
 <span class="kw">ORDER BY</span> total_paper <span class="kw">DESC</span>
 <span class="kw">LIMIT</span> 1000;</code></pre>
 
-      <div class="preview-result">
-        <div class="preview-result-top">
-          <div>
-            <span class="result-label">Top paper-producing region</span>
-            <strong>South</strong>
+        <div class="preview-result">
+          <div class="preview-result-top">
+            <div>
+              <span class="result-label">Top paper-producing region</span>
+              <strong>South</strong>
+            </div>
+            <div class="result-metric">
+              <span class="metric-value">4,350</span>
+              <span class="metric-unit">tons</span>
+            </div>
           </div>
-          <div class="result-metric">
-            <span class="metric-value">4,350</span>
-            <span class="metric-unit">tons</span>
+
+          <div class="preview-bars">
+            <div class="bar-row">
+              <span>South</span>
+              <div class="bar-track"><div class="bar-fill bar-orange" style="width:100%"></div></div>
+              <span class="bar-val">4,350</span>
+            </div>
+            <div class="bar-row">
+              <span>West</span>
+              <div class="bar-track"><div class="bar-fill bar-navy" style="width:93%"></div></div>
+              <span class="bar-val">4,050</span>
+            </div>
+            <div class="bar-row">
+              <span>North</span>
+              <div class="bar-track"><div class="bar-fill bar-lavender" style="width:86%"></div></div>
+              <span class="bar-val">3,750</span>
+            </div>
           </div>
         </div>
 
-        <div class="preview-bars" aria-label="Paper production by region">
-          <div class="bar-row">
-            <span class="bar-label">South</span>
-            <div class="bar-track"><div class="bar-fill bar-orange" style="width:100%"></div></div>
-            <span class="bar-val">4,350</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">West</span>
-            <div class="bar-track"><div class="bar-fill bar-navy" style="width:93%"></div></div>
-            <span class="bar-val">4,050</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">North</span>
-            <div class="bar-track"><div class="bar-fill bar-lavender" style="width:86%"></div></div>
-            <span class="bar-val">3,750</span>
-          </div>
+        <div class="preview-footer">
+          <span class="check-pill">✓ Validated SELECT · Read-Only</span>
+          <span class="meta-note">Verified from synqora_db</span>
         </div>
-      </div>
-
-      <div class="preview-footer">
-        <span class="check-pill">✓ Validated SELECT · SQLGlot</span>
-        <span class="meta-note">Verified from synqora_db</span>
       </div>
     </div>
   </section>
 
-  <!-- Metrics / Highlights Strip -->
-  <section class="highlights-strip" aria-label="Platform capabilities">
-    <div class="container highlights-grid">
-      <div class="highlight-item">
-        <span class="highlight-value">3 Tables</span>
-        <span class="highlight-label">PostgreSQL schema: regions, plants, production</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-value">SELECT-Only</span>
-        <span class="highlight-label">SQLGlot AST guardrails &amp; 1,000-row cap</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-value">Local LLM</span>
-        <span class="highlight-label">Ollama running qwen2.5-coder:7b privately</span>
-      </div>
-      <div class="highlight-item">
-        <span class="highlight-value">Auto Charts</span>
-        <span class="highlight-label">Tables and Chart.js visuals from live queries</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features Section -->
+  <!-- Features Section (3-Card Layout with High-Contrast Dark Center Card) -->
   <section class="landing-features" id="features">
     <div class="container">
       <div class="section-heading">
-        <span class="eyebrow">BUILT FOR ANALYTICS TEAMS</span>
-        <h2>From plain English to trusted answers</h2>
-        <p>Every query passes through schema-aware prompting, strict AST validation, and live PostgreSQL execution.</p>
+        <span class="eyebrow">ENTERPRISE CAPABILITIES</span>
+        <h2>Built for modern business teams</h2>
+        <p>Everything needed to move from raw manufacturing tables to confident, repeatable decisions.</p>
       </div>
 
       <div class="feature-grid">
         <article class="feature-card">
           <div class="feature-num">01</div>
-          <h3>Ask naturally</h3>
+          <h3>Ask SYNQORA Naturally</h3>
           <p>
-            Type manufacturing questions about Pulp, Paper, Board, or Tissue
-            production across regions and plants—no SQL syntax needed.
+            Submit plain-English business questions and receive clean tables,
+            interactive charts, and reliable answers without writing SQL.
           </p>
-          <span class="feature-tag">Natural Language Interface</span>
+          <span class="feature-tag">Self-Service Analytics</span>
         </article>
 
-        <article class="feature-card feature-card-accent">
-          <div class="feature-num">02</div>
-          <h3>Generate &amp; validate SQL</h3>
+        <article class="feature-card feature-card-dark">
+          <div class="feature-card-dark-top">
+            <div class="feature-num">02</div>
+            <span class="feature-dark-pill">Live Insights</span>
+          </div>
+          <h3>Dashboard &amp; Reports</h3>
           <p>
-            <code>qwen2.5-coder:7b</code> drafts PostgreSQL queries using your
-            exact schema while SQLGlot blocks unsafe operations and unauthorized tables.
+            Monitor real production KPIs, regional comparisons, product mix,
+            monthly trends, and top-performing plants inside one unified workspace.
           </p>
-          <span class="feature-tag">Ollama · SQLGlot Security</span>
+          <div class="feature-mini-visual" aria-hidden="true">
+            <div class="mini-bar" style="height:44%"></div>
+            <div class="mini-bar mini-bar-lav" style="height:70%"></div>
+            <div class="mini-bar mini-bar-orange" style="height:92%"></div>
+            <div class="mini-bar" style="height:58%"></div>
+            <div class="mini-bar mini-bar-lav" style="height:80%"></div>
+          </div>
+          <span class="feature-tag">Real PostgreSQL Metrics</span>
         </article>
 
         <article class="feature-card">
           <div class="feature-num">03</div>
-          <h3>Execute &amp; visualize</h3>
+          <h3>Secure Connections &amp; Uploads</h3>
           <p>
-            FastAPI and SQLAlchemy execute verified queries on PostgreSQL,
-            returning clean data tables and interactive Chart.js bar charts.
+            Test PostgreSQL connectivity, store credentials encrypted on the
+            backend, and validate CSV or Excel spreadsheets before importing.
           </p>
-          <span class="feature-tag">PostgreSQL · Chart.js</span>
+          <span class="feature-tag">Enterprise Security</span>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bottom CTA Band -->
-  <section class="cta-band">
-    <div class="container cta-band-inner">
-      <div>
-        <span class="eyebrow eyebrow-light">LIVE WORKSPACE</span>
-        <h2>Ready to query your production data?</h2>
-        <p>Open the SYNQORA Ask workspace to run real natural-language queries against PostgreSQL.</p>
-      </div>
-      <div class="cta-actions">
-        <a href="/ask.html" class="btn btn-primary">Open Ask Workspace →</a>
-        <a href="/how-it-works.html" class="btn btn-ghost-light">Explore Architecture</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="nav-brand nav-brand-light">
-        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1E293B" />
-          <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
-        </svg>
-        <span>SYNQORA</span>
-      </a>
-      <p>Natural Language to SQL Analytics Assistant</p>
-    </div>
+<footer class="site-footer-min">
+  <div class="container footer-min-inner">
+    <a href="/home.html" class="nav-brand nav-brand-light">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1E293B" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
 
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/ask.html">Ask</a>
+    <div class="footer-min-links">
+      <a href="/home.html">Home</a>
+      <a href="/home.html#features">Features</a>
       <a href="/how-it-works.html">How It Works</a>
-      <a href="/docs">API Docs</a>
+      <a href="/login.html">Sign In</a>
     </div>
-  </div>
-  <div class="footer-bottom">
-    &copy; 2026 SYNQORA &middot; Built with FastAPI, PostgreSQL, Ollama &amp; Chart.js
   </div>
 </footer>
 
+<script src="/app.js"></script>
 </body>
 </html>

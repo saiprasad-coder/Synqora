@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="auth-page">
+  <aside class="auth-aside">
+    <a href="/" class="nav-brand nav-brand-light">
+      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1E293B" />
+        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+      </svg>
+      <span>SYNQORA</span>
+    </a>
+
+    <div class="auth-aside-body">
+      <span class="eyebrow eyebrow-light">ENTERPRISE ANALYTICS</span>
+      <h1>Secure answers from your production data.</h1>
+      <p>
+        Sign in to access your organization's live PostgreSQL analytics
+        dashboard, database connectivity setup, and natural-language SQL
+        assistant.
+      </p>
+
+      <ul class="auth-feature-list">
+        <li>
+          <span class="auth-check">✓</span>
+          <span>Organization-isolated workspaces with Argon2id password security</span>
+        </li>
+        <li>
+          <span class="auth-check">✓</span>
+          <span>Read-only SQL validation and live PostgreSQL execution</span>
+        </li>
+        <li>
+          <span class="auth-check">✓</span>
+          <span>Encrypted database connection credentials stored server-side</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth-aside-footer">
+      <a href="/home.html">← Back to SYNQORA Home</a>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-card-mobile-brand">
+        <a href="/home.html" class="nav-brand">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0F172A" />
+            <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+          </svg>
+          <span>SYNQORA</span>
+        </a>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <a href="/login.html" class="auth-tab active" aria-current="page">Sign In</a>
+        <a href="/register.html" class="auth-tab">Create Account</a>
+      </div>
+
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Sign in with your work email to continue to your dashboard.</p>
+
+      <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-control"
+            placeholder="you@company.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" name="remember_me" />
+            <span>Remember me (30 days)</span>
+          </label>
+          <a href="/forgot-password.html" class="auth-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">Sign In</button>
+      </form>
+
+      <p class="auth-switch">
+        New to SYNQORA?
+        <a href="/register.html" class="auth-link">Create an account</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const alertBox = document.getElementById("loginAlert");
+    const btn = document.getElementById("loginBtn");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const rememberMe = document.getElementById("rememberMe").checked;
+
+    const showAlert = (type, msg) => {
+      alertBox.className = `alert alert-${type}`;
+      alertBox.textContent = msg;
+    };
+
+    if (!email || !password) {
+      showAlert("error", "Please enter both your work email and password.");
+      return;
+    }
+
+    alertBox.className = "alert hidden";
+    btn.disabled = true;
+    btn.textContent = "Signing in…";
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password, remember_me: rememberMe }),
+      });
+
+      if (!ok) {
+        showAlert("error", data.detail || "Invalid email or password.");
+        return;
+      }
+
+      showAlert("success", "Signed in successfully. Redirecting…");
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("next");
+      const safeNext = next && next.startsWith("/") && !next.startsWith("//")
+        ? next
+        : "/dashboard.html";
+      window.location.href = safeNext;
+    } catch {
+      showAlert("error", "Unable to reach the server. Please verify SYNQORA is running.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sign In";
+    }
+  });
+</script>
+</body>
+</html>

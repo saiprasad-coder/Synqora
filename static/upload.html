@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Upload | SYNQORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="appSidebar" aria-label="Workspace navigation">
+    <div class="sidebar-brand">
+      <a href="/dashboard.html" class="nav-brand nav-brand-light">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E293B" />
+          <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
+        </svg>
+        <span>SYNQORA</span>
+      </a>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="/dashboard.html" class="sidebar-link" data-sidebar="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="/database.html" class="sidebar-link" data-sidebar="database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        <span>Database Connectivity</span>
+      </a>
+      <a href="/upload.html" class="sidebar-link active" data-sidebar="upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Data Upload</span>
+      </a>
+      <a href="/ask.html" class="sidebar-link" data-sidebar="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Ask SYNQORA</span>
+      </a>
+      <a href="/history.html" class="sidebar-link" data-sidebar="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Query History</span>
+      </a>
+      <a href="/reports.html" class="sidebar-link" data-sidebar="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Analytics / Reports</span>
+      </a>
+      <a href="/settings.html" class="sidebar-link" data-sidebar="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-logout" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-greeting">
+          <div class="topbar-title">Data Upload</div>
+          <div class="topbar-sub">Validate, inspect &amp; preview CSV or Excel datasets safely</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="org-pill" data-org-name>Organization</span>
+        <div class="popover-anchor">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu">
+            <span class="avatar" data-user-initials>U</span>
+            <span class="profile-name" data-user-name>User</span>
+          </button>
+          <div class="popover-menu" id="profileMenu">
+            <div class="popover-header">
+              <strong data-user-name>User</strong>
+              <span data-user-email>email</span>
+            </div>
+            <a href="/settings.html" class="popover-item">Settings &amp; Security</a>
+            <button type="button" class="popover-item danger" data-logout>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="page-header">
+        <div>
+          <h1>Data Upload</h1>
+          <p>Upload CSV or Excel (<code>.xlsx</code>) files to validate columns, inspect types, and preview rows before any database import.</p>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Safe Import Policy:</strong> Uploaded files are parsed, validated against the existing <code>production</code> schema, and previewed only. Rows are never inserted blindly into live production tables without approved schema mapping.
+      </div>
+
+      <div id="uploadAlert" class="alert hidden" role="alert"></div>
+
+      <section class="panel" style="margin-bottom:1.35rem;">
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload CSV or Excel file">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>Drag &amp; drop your dataset here</h3>
+          <p>Supports <strong>.csv</strong> and <strong>.xlsx</strong> files up to 10 MB</p>
+          <input type="file" id="fileInput" accept=".csv,.xlsx" hidden />
+          <button type="button" class="btn btn-outline btn-sm" id="browseBtn">Browse Files</button>
+        </div>
+
+        <div id="selectedFileBar" class="file-selected-bar hidden">
+          <div>
+            <strong id="selectedFileName">file.csv</strong>
+            <span class="form-hint" id="selectedFileSize" style="margin-left:0.5rem;">0 KB</span>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn btn-outline-muted btn-sm" id="clearFileBtn">Clear</button>
+            <button type="button" class="btn btn-primary btn-sm" id="uploadValidateBtn">Upload &amp; Validate</button>
+          </div>
+        </div>
+
+        <div id="progressWrap" class="hidden">
+          <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <span class="form-hint" id="progressLabel">Validating file…</span>
+        </div>
+      </section>
+
+      <!-- Validation & Preview Results -->
+      <section id="previewSection" class="hidden" style="display:flex; flex-direction:column; gap:1.25rem; margin-bottom:1.35rem;">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Schema &amp; Column Validation</h2>
+              <span id="previewMeta"></span>
+            </div>
+            <span class="status-pill" id="schemaStatusBadge">Validating</span>
+          </div>
+
+          <ul id="validationNotes" style="padding-left:1.25rem; margin-bottom:1rem; font-size:0.9rem; color:var(--navy-soft);"></ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Column Name</th>
+                  <th>Detected Type</th>
+                  <th>Empty Values</th>
+                  <th>Sample Value</th>
+                </tr>
+              </thead>
+              <tbody id="columnsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="btn-row" style="margin-top:1rem; justify-content:space-between; align-items:center;">
+            <span class="form-hint" id="importGateNote"></span>
+            <button type="button" id="confirmUploadBtn" class="btn btn-navy btn-sm">Confirm &amp; Queue Validated Dataset</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Data Preview</h2>
+            <span>First 15 rows</span>
+          </div>
+          <div class="table-wrap">
+            <table id="previewTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organization Upload History -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent Uploads</h2>
+          <span id="uploadHistoryCount">0 files</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Filename</th>
+                <th>Format</th>
+                <th>Size</th>
+                <th>Rows</th>
+                <th>Validation</th>
+                <th>Status</th>
+                <th>Uploaded</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="uploadHistoryBody">
+              <tr><td colspan="8" class="empty-state">Loading upload history…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+<script>
+  let selectedFile = null;
+  let activeUploadId = null;
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function showUploadAlert(type, msg) {
+    const box = document.getElementById("uploadAlert");
+    box.className = `alert alert-${type}`;
+    box.textContent = msg;
+  }
+
+  function selectFile(file) {
+    if (!file) return;
+    const lower = file.name.toLowerCase();
+    if (!lower.endsWith(".csv") && !lower.endsWith(".xlsx")) {
+      showUploadAlert("error", "Unsupported file type. Please choose a .csv or .xlsx file.");
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      showUploadAlert("error", "File exceeds the 10 MB maximum upload size.");
+      return;
+    }
+    selectedFile = file;
+    document.getElementById("uploadAlert").className = "alert hidden";
+    document.getElementById("selectedFileName").textContent = file.name;
+    document.getElementById("selectedFileSize").textContent = formatBytes(file.size);
+    document.getElementById("selectedFileBar").classList.remove("hidden");
+  }
+
+  async function loadUploadHistory() {
+    const { ok, data } = await SYNQORA.apiFetch("/api/uploads");
+    if (!ok) return;
+    const items = data.items || [];
+    document.getElementById("uploadHistoryCount").textContent = `${items.length} file${items.length === 1 ? "" : "s"}`;
+    const body = document.getElementById("uploadHistoryBody");
+
+    if (!items.length) {
+      body.innerHTML = `<tr><td colspan="8" class="empty-state"><strong>No uploads yet</strong>Upload a CSV or Excel file above to validate and preview it.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = items
+      .map((u) => {
+        const vCls = u.validation_status === "schema_compatible" ? "status-success" : "status-warning";
+        const vLabel = u.validation_status === "schema_compatible" ? "Schema Match" : "Review Needed";
+        const sLabel = u.status === "validated_pending_import" ? "Queued (Pending Import)" : "Previewed";
+        return `
+          <tr>
+            <td><strong>${SYNQORA.escHtml(u.filename)}</strong></td>
+            <td><span class="dtype-chip">${SYNQORA.escHtml(u.file_type.toUpperCase())}</span></td>
+            <td>${formatBytes(u.file_size_bytes)}</td>
+            <td>${u.row_count}</td>
+            <td><span class="status-pill ${vCls}">${vLabel}</span></td>
+            <td>${sLabel}</td>
+            <td>${SYNQORA.formatDateTime(u.created_at)}</td>
+            <td><button type="button" class="btn btn-danger-outline btn-sm" data-del-upload="${u.id}">Delete</button></td>
+          </tr>`;
+      })
+      .join("");
+
+    body.querySelectorAll("[data-del-upload]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const res = await SYNQORA.apiFetch(`/api/uploads/${btn.dataset.delUpload}`, { method: "DELETE" });
+        if (res.ok) await loadUploadHistory();
+      });
+    });
+  }
+
+  document.getElementById("browseBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.getElementById("fileInput").click();
+  });
+
+  const dropzone = document.getElementById("dropzone");
+  dropzone.addEventListener("click", () => document.getElementById("fileInput").click());
+  dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    selectFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById("fileInput").addEventListener("change", (e) => {
+    selectFile(e.target.files[0]);
+  });
+
+  document.getElementById("clearFileBtn").addEventListener("click", () => {
+    selectedFile = null;
+    document.getElementById("fileInput").value = "";
+    document.getElementById("selectedFileBar").classList.add("hidden");
+  });
+
+  document.getElementById("uploadValidateBtn").addEventListener("click", async () => {
+    if (!selectedFile) return;
+
+    const btn = document.getElementById("uploadValidateBtn");
+    const progWrap = document.getElementById("progressWrap");
+    const progBar = document.getElementById("progressBar");
+    const progLabel = document.getElementById("progressLabel");
+
+    btn.disabled = true;
+    progWrap.classList.remove("hidden");
+    progBar.style.width = "35%";
+    progLabel.textContent = "Uploading and validating file…";
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+
+    try {
+      const { ok, data } = await SYNQORA.apiFetch("/api/uploads/preview", {
+        method: "POST",
+        body: formData,
+      });
+
+      progBar.style.width = "100%";
+
+      if (!ok) {
+        progLabel.textContent = "Validation failed.";
+        showUploadAlert("error", data.detail || "Could not validate the uploaded file.");
+        return;
+      }
+
+      progLabel.textContent = "Validation complete.";
+      activeUploadId = data.upload_id;
+      showUploadAlert("success", `Validated '${data.filename}' (${data.row_count} rows, ${data.column_count} columns).`);
+
+      document.getElementById("previewSection").classList.remove("hidden");
+      document.getElementById("previewMeta").textContent =
+        `${data.filename} · ${formatBytes(data.file_size_bytes)} · ${data.row_count} rows · ${data.column_count} columns`;
+
+      const badge = document.getElementById("schemaStatusBadge");
+      if (data.validation_status === "schema_compatible") {
+        badge.textContent = "Compatible with production";
+        badge.className = "status-pill status-success";
+      } else {
+        badge.textContent = "Schema Review Required";
+        badge.className = "status-pill status-warning";
+      }
+
+      document.getElementById("validationNotes").innerHTML = (data.validation_notes || [])
+        .map((n) => `<li>${SYNQORA.escHtml(n)}</li>`)
+        .join("");
+
+      document.getElementById("importGateNote").textContent = data.import_note || "";
+
+      document.getElementById("columnsBody").innerHTML = (data.columns || [])
+        .map(
+          (c) => `
+            <tr>
+              <td><strong>${SYNQORA.escHtml(c.name)}</strong></td>
+              <td><span class="dtype-chip">${SYNQORA.escHtml(c.dtype)}</span></td>
+              <td>${c.null_count}</td>
+              <td>${SYNQORA.escHtml(c.sample ?? "—")}</td>
+            </tr>`
+        )
+        .join("");
+
+      // Preview table
+      const tbl = document.getElementById("previewTable");
+      tbl.innerHTML = "";
+      const cols = (data.columns || []).map((c) => c.name);
+      const thead = tbl.createTHead();
+      const hr = thead.insertRow();
+      cols.forEach((c) => {
+        const th = document.createElement("th");
+        th.textContent = c;
+        hr.appendChild(th);
+      });
+      const tbody = tbl.createTBody();
+      (data.preview_rows || []).forEach((row) => {
+        const tr = tbody.insertRow();
+        cols.forEach((c) => {
+          const td = tr.insertCell();
+          td.textContent = row[c] ?? "";
+        });
+      });
+
+      document.getElementById("confirmUploadBtn").disabled = false;
+      document.getElementById("confirmUploadBtn").textContent = "Confirm & Queue Validated Dataset";
+      await loadUploadHistory();
+    } catch {
+      showUploadAlert("error", "Unable to reach the upload validation endpoint.");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("confirmUploadBtn").addEventListener("click", async () => {
+    if (!activeUploadId) return;
+    const btn = document.getElementById("confirmUploadBtn");
+    btn.disabled = true;
+    const { ok, data } = await SYNQORA.apiFetch(`/api/uploads/${activeUploadId}/confirm`, { method: "POST" });
+    if (ok) {
+      showUploadAlert("success", data.message);
+      btn.textContent = "Confirmed & Queued";
+      await loadUploadHistory();
+    } else {
+      btn.disabled = false;
+      showUploadAlert("error", data.detail || "Could not confirm upload.");
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const user = await SYNQORA.initAuthShell("upload");
+    if (user) await loadUploadHistory();
+  });
+</script>
+</body>
+</html>

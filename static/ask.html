@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ask plain-English questions about SYNQORA pulp and paper manufacturing data using FastAPI, PostgreSQL, Ollama (qwen2.5-coder:7b), and Chart.js." />
-  <title>Ask | SYNQORA</title>
+  <title>Ask SYNQORA | SYNQORA</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,120 +12,12 @@
 </head>
 <body>
 
-<header class="site-header">
-  <nav class="site-nav" aria-label="Primary navigation">
-    <a href="/" class="nav-brand" aria-label="SYNQORA Home">
-      <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="9" fill="#0F172A" />
-        <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="24" cy="11.5" r="2.2" fill="#EDE9FE" />
-      </svg>
-      <span>SYNQORA</span>
-    </a>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="/#features">Features</a>
-      <a href="/how-it-works.html">How It Works</a>
-      <a href="/ask.html" class="active">Ask</a>
-      <a href="/docs" class="nav-cta">API Docs</a>
-    </div>
-  </nav>
-</header>
-
-<main>
-  <section class="page-hero page-hero-compact">
-    <div class="container">
-      <span class="eyebrow">SYNQORA WORKSPACE</span>
-      <h1>Ask your production data</h1>
-      <p class="sub">
-        Enter a plain-English question. SYNQORA generates PostgreSQL SQL with
-        <code>qwen2.5-coder:7b</code>, validates it with SQLGlot, and runs it live against
-        <code>synqora_db</code>.
-      </p>
-      <div class="schema-chips" aria-label="Available database tables">
-        <span class="schema-chip"><strong>Tables:</strong> regions · plants · production</span>
-        <span class="schema-chip"><strong>Products:</strong> Pulp · Paper · Board · Tissue</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="ask-section">
-    <div class="ask-wrapper">
-      <div class="ask-card">
-        <label for="question" class="input-label">Business question</label>
-        <div class="input-row">
-          <input
-            id="question"
-            type="text"
-            placeholder="e.g. Which region produced the most paper?"
-            autocomplete="off"
-          />
-          <button id="askBtn" class="btn btn-primary" type="button">Ask SYNQORA →</button>
-        </div>
-
-        <div class="examples-block">
-          <span class="examples-label">Try an example:</span>
-          <div class="examples">
-            <button type="button" class="example-btn" data-question="Which region produced the most paper?">Which region produced the most paper?</button>
-            <button type="button" class="example-btn" data-question="Show total production in tons by product type.">Show total production in tons by product type.</button>
-            <button type="button" class="example-btn" data-question="Compare production across all regions.">Compare production across all regions.</button>
-            <button type="button" class="example-btn" data-question="Show the top 5 plants by production.">Show the top 5 plants by production.</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="error-box" id="errorBox" role="alert"></div>
-
-      <div class="spinner" id="spinner" aria-live="polite">
-        <div class="spinner-ring" aria-hidden="true"></div>
-        <span>Generating SQL with <strong>qwen2.5-coder:7b</strong> and querying PostgreSQL…</span>
-      </div>
-
-      <div id="results" class="results-container" hidden>
-        <div class="result-meta-bar">
-          <span class="status-badge status-success">✓ Validated &amp; Executed</span>
-          <span id="rowCountBadge" class="row-count-badge">0 rows</span>
-        </div>
-
-        <div class="result-card">
-          <div class="result-card-header">
-            <h3>Generated PostgreSQL Query</h3>
-            <button id="copySqlBtn" type="button" class="btn-copy">Copy SQL</button>
-          </div>
-          <pre class="sql-block" id="sqlBlock"></pre>
-        </div>
-
-        <div class="result-card" id="tableSection">
-          <div class="result-card-header">
-            <h3>Query Results</h3>
-          </div>
-          <div class="table-wrap">
-            <table id="resultTable"></table>
-          </div>
-          <p id="emptyMessage" class="empty-message" hidden>
-            Query executed successfully, but returned 0 rows.
-          </p>
-        </div>
-
-        <div class="result-card chart-wrap" id="chartWrap" hidden>
-          <div class="result-card-header">
-            <h3>Visualization</h3>
-            <span class="chart-subtitle">Generated with Chart.js</span>
-          </div>
-          <div class="chart-canvas-box">
-            <canvas id="myChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="nav-brand nav-brand-light">
+  <aside class="sidebar" id="appSidebar" aria-label="Workspace navigation">
+    <div class="sidebar-brand">
+      <a href="/dashboard.html" class="nav-brand nav-brand-light">
         <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect width="32" height="32" rx="8" fill="#1E293B" />
           <path d="M8 20.5L13.2 15.2L17.4 18.8L24 11.5" stroke="#FF6B35" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -134,21 +25,155 @@
         </svg>
         <span>SYNQORA</span>
       </a>
-      <p>Natural Language to SQL Analytics Assistant</p>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">&times;</button>
     </div>
 
-    <div class="footer-links">
-      <a href="/">Home</a>
-      <a href="/ask.html">Ask</a>
-      <a href="/how-it-works.html">How It Works</a>
-      <a href="/docs">API Docs</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    &copy; 2026 SYNQORA &middot; Built with FastAPI, PostgreSQL, Ollama &amp; Chart.js
-  </div>
-</footer>
+    <nav class="sidebar-nav">
+      <a href="/dashboard.html" class="sidebar-link" data-sidebar="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="/database.html" class="sidebar-link" data-sidebar="database">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+        <span>Database Connectivity</span>
+      </a>
+      <a href="/upload.html" class="sidebar-link" data-sidebar="upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Data Upload</span>
+      </a>
+      <a href="/ask.html" class="sidebar-link active" data-sidebar="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Ask SYNQORA</span>
+      </a>
+      <a href="/history.html" class="sidebar-link" data-sidebar="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span>Query History</span>
+      </a>
+      <a href="/reports.html" class="sidebar-link" data-sidebar="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Analytics / Reports</span>
+      </a>
+      <a href="/settings.html" class="sidebar-link" data-sidebar="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
 
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-link sidebar-logout" data-logout>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-greeting">
+          <div class="topbar-title">Ask SYNQORA</div>
+          <div class="topbar-sub">Hello, <span data-user-first>User</span></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="org-pill" data-org-name>Organization</span>
+
+        <div class="popover-anchor">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Account menu">
+            <span class="avatar" data-user-initials>U</span>
+            <span class="profile-name" data-user-name>User</span>
+          </button>
+          <div class="popover-menu" id="profileMenu">
+            <div class="popover-header">
+              <strong data-user-name>User</strong>
+              <span data-user-email>email</span>
+            </div>
+            <a href="/settings.html" class="popover-item">Settings &amp; Security</a>
+            <button type="button" class="popover-item danger" data-logout>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="ask-focused">
+        <div class="ask-heading">
+          <h1>Ask your production data</h1>
+        </div>
+
+        <div class="ask-box-card">
+          <div class="ask-input-row">
+            <input
+              id="question"
+              type="text"
+              placeholder="Ask a question about your production data..."
+              autocomplete="off"
+            />
+            <button id="askBtn" class="btn btn-primary btn-lg" type="button">Ask SYNQORA</button>
+          </div>
+
+          <div class="ask-suggestions" aria-label="Suggested questions">
+            <button type="button" class="example-btn" data-question="Which region produced the most paper?">Which region produced the most paper?</button>
+            <button type="button" class="example-btn" data-question="Show total production by product type.">Show total production by product type.</button>
+            <button type="button" class="example-btn" data-question="Compare production across all regions.">Compare production across all regions.</button>
+            <button type="button" class="example-btn" data-question="Show the top 5 plants by production.">Show the top 5 plants by production.</button>
+          </div>
+        </div>
+
+        <div class="spinner" id="spinner" aria-live="polite">
+          <div class="spinner-ring" aria-hidden="true"></div>
+          <span>Processing your question…</span>
+        </div>
+
+        <div class="error-box" id="errorBox" role="alert"></div>
+
+        <div id="results" class="results-container" hidden>
+          <div class="result-meta-bar">
+            <span id="statusBadge" class="status-pill status-success">Validated &amp; Executed</span>
+            <span id="rowCountBadge" class="status-pill status-neutral">0 rows</span>
+          </div>
+
+          <details class="sql-details" id="sqlDetails">
+            <summary>Generated SQL</summary>
+            <div class="sql-details-body">
+              <div class="sql-actions-row">
+                <button id="copySqlBtn" type="button" class="btn-copy">Copy SQL</button>
+              </div>
+              <pre class="sql-block" id="sqlBlock"></pre>
+            </div>
+          </details>
+
+          <div class="panel" id="tableSection">
+            <div class="panel-header">
+              <h3>Results</h3>
+            </div>
+            <div class="table-wrap">
+              <table id="resultTable"></table>
+            </div>
+            <p id="emptyMessage" class="empty-state" hidden>
+              No matching records were found for this question.
+            </p>
+          </div>
+
+          <div class="panel" id="chartWrap" hidden>
+            <div class="panel-header">
+              <h3>Visualization</h3>
+            </div>
+            <div class="chart-box chart-box-tall">
+              <canvas id="myChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="/app.js"></script>
 <script src="/script.js"></script>
 </body>
 </html>
